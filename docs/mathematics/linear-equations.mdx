@@ -1,0 +1,233 @@
+---
+title: Linear equations in one variable
+id: mathematics-linear-equations
+subject: mathematics
+unit: Algebra
+status: published
+estimatedMinutes: 8
+summary: Learn to solve one-step and two-step linear equations by keeping both sides balanced.
+sidebar_position: 1
+---
+
+import {VIDEO_LIBRARY} from '@site/src/constants/videos';
+
+export const quizQuestions = [
+  {
+    id: 'one-step',
+    prompt: 'What operation solves x + 6 = 10?',
+    correctOptionId: 'subtract-six',
+    hint: 'Undo the addition.',
+    explanation: 'Subtract 6 from both sides to get x = 4.',
+    options: [
+      {id: 'subtract-six', text: 'Subtract 6 from both sides.'},
+      {id: 'add-six', text: 'Add 6 to both sides.'},
+      {id: 'multiply-six', text: 'Multiply both sides by 6.'},
+    ],
+  },
+  {
+    id: 'multiply',
+    prompt: 'Solve 3x = 18.',
+    correctOptionId: 'six',
+    hint: 'Undo multiplication by dividing both sides by 3.',
+    explanation: '18 divided by 3 is 6, so x = 6.',
+    options: [
+      {id: 'six', text: 'x = 6'},
+      {id: 'fifteen', text: 'x = 15'},
+      {id: 'twenty-one', text: 'x = 21'},
+    ],
+  },
+  {
+    id: 'two-step',
+    prompt: 'Solve 2x + 1 = 9.',
+    correctOptionId: 'four',
+    hint: 'Undo addition before undoing multiplication.',
+    explanation: 'Subtract 1 to get 2x = 8, then divide by 2 to get x = 4.',
+    options: [
+      {id: 'four', text: 'x = 4'},
+      {id: 'five', text: 'x = 5'},
+      {id: 'eight', text: 'x = 8'},
+    ],
+  },
+  {
+    id: 'substitution-check',
+    prompt: 'Which check confirms x = 5 solves 2x = 10?',
+    correctOptionId: 'substitute-five',
+    hint: 'Put 5 in place of x in the original equation.',
+    explanation: 'Substitution gives 2(5) = 10, which is true.',
+    options: [
+      {id: 'substitute-five', text: '2(5) = 10'},
+      {id: 'add-five', text: '2 + 5 = 10'},
+      {id: 'divide-five', text: '2 / 5 = 10'},
+    ],
+  },
+  {
+    id: 'undo-subtraction',
+    prompt: 'What undoes subtracting 4 in x - 4 = 3?',
+    correctOptionId: 'add-four',
+    hint: 'Use the opposite operation to subtraction.',
+    explanation: 'Add 4 to both sides to get x = 7.',
+    options: [
+      {id: 'add-four', text: 'Add 4 to both sides.'},
+      {id: 'subtract-four', text: 'Subtract 4 from both sides.'},
+      {id: 'multiply-four', text: 'Multiply both sides by 4.'},
+    ],
+  },
+  {
+    id: 'balance',
+    prompt: 'Which operation keeps an equation balanced?',
+    correctOptionId: 'both-sides',
+    hint: 'Apply the same operation to each side.',
+    explanation: 'Subtracting 7 from both sides preserves equality.',
+    options: [
+      {id: 'both-sides', text: 'Subtract 7 from both sides.'},
+      {id: 'left-side', text: 'Subtract 7 from only the left side.'},
+      {id: 'right-side', text: 'Add 7 to only the right side.'},
+    ],
+  },
+];
+
+<TopicJourney topicId="mathematics-linear-equations" />
+
+# Linear equations in one variable
+
+Estimated study time: **8 minutes**
+
+<SpacedRevision topicId="mathematics-linear-equations" />
+
+## Study notes
+
+An equation says that two expressions have the same value. Solving an equation means finding the value of the variable that makes the statement true.
+
+Think of the equals sign as a balance. Whatever operation you apply to one side, apply to the other side too.
+
+### One-step equations
+
+For `x + 5 = 12`, subtract 5 from both sides:
+
+`x + 5 - 5 = 12 - 5`, so **x = 7**.
+
+Check by substituting 7: `7 + 5 = 12`.
+
+### Two-step equations
+
+For `3x + 4 = 19`, undo addition first and multiplication second:
+
+1. Subtract 4 from both sides: `3x = 15`.
+2. Divide both sides by 3: `x = 5`.
+
+Check: `3(5) + 4 = 19`.
+
+<ReportProblem topicId="mathematics-linear-equations" section="notes" />
+<FollowAlongNotes topicId="mathematics-linear-equations" />
+
+## Practice
+
+### Fill in the blanks
+
+<FillBlank
+  id="linear-equations-fill"
+  topicId="mathematics-linear-equations"
+  prompt="Find each solution. Answers are checked separately."
+  blanks={[
+    {
+      label: "x + 8 = 14",
+      acceptedAnswers: ["6", "six"],
+      hint: "Subtract 8 from both sides.",
+      explanation: "Subtracting 8 gives x = 14 - 8, so x = 6.",
+    },
+    {
+      label: "2x - 3 = 11",
+      acceptedAnswers: ["7", "seven"],
+      hint: "Undo subtraction first by adding 3 to both sides.",
+      explanation: "Adding 3 gives 2x = 14. Dividing by 2 gives x = 7.",
+    },
+  ]}
+/>
+
+### Multiple choice
+
+<MCQ
+  id="linear-equations-mcq"
+  topicId="mathematics-linear-equations"
+  question="Which actions keep an equation balanced?"
+  hint="The same operation must be applied to both sides."
+  multiple={true}
+  shuffle={true}
+  options={[
+    {
+      id: "add-both",
+      text: "Add 3 to both sides.",
+      correct: true,
+      explanation: "Adding the same value to both sides preserves equality.",
+    },
+    {
+      id: "subtract-one",
+      text: "Subtract 2 from only the left side.",
+      correct: false,
+      explanation: "Changing only one side changes the balance.",
+    },
+    {
+      id: "multiply-both",
+      text: "Multiply both sides by 4.",
+      correct: true,
+      explanation: "Multiplying both sides by the same value preserves equality.",
+    },
+    {
+      id: "divide-one",
+      text: "Divide only the right side by 2.",
+      correct: false,
+      explanation: "Both sides must undergo the same operation.",
+    },
+  ]}
+/>
+
+### Worked example
+
+<WorkedExample
+  id="linear-equations-example"
+  topicId="mathematics-linear-equations"
+  title="Solve 2x + 3 = 11"
+  steps={[
+    {
+      title: "Undo addition.",
+      text: "Subtract 3 from both sides: 2x + 3 - 3 = 11 - 3, so 2x = 8.",
+    },
+    {
+      title: "Undo multiplication.",
+      text: "Divide both sides by 2: x = 8 / 2, so x = 4.",
+    },
+    {
+      title: "Check the result.",
+      text: "Substitute 4 into the original equation: 2(4) + 3 = 11.",
+    },
+  ]}
+/>
+
+<MiniQuiz
+  id="linear-equations-mini-quiz"
+  topicId="mathematics-linear-equations"
+  questions={quizQuestions}
+/>
+
+## Videos
+
+This video ID is deliberately a placeholder. Replace it in `src/constants/videos.ts` with an 11-character YouTube video ID to enable its thumbnail and player.
+
+<PredictThenWatch
+  {...VIDEO_LIBRARY.linearEquations}
+  predictionId="linear-equation-balance"
+  prompt="If you subtract the same number from both sides of an equation, what do you predict happens to the balance?"
+  suggestedAnswer="Both sides change by the same amount, so the equation stays balanced."
+/>
+
+## Images
+
+<Images
+  images={[
+    {
+      src: "/img/equation-balance.svg",
+      alt: "A balance scale representing equal operations on both sides of an equation",
+      caption: "Keep both sides of an equation balanced.",
+    },
+  ]}
+/>

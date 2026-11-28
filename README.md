@@ -1,43 +1,61 @@
-# Website
+# Study Space
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Study Space is a free, static learning platform built with Docusaurus 3, TypeScript, and MDX. It has no backend, database, or login. Students learn from short topic notes, interactive practice, YouTube videos, and image galleries.
 
-## Installation
+Progress (including attempts, correctness, topic status, streak, XP, and weak spots), follow-along notes, prediction responses, daily goals, and revision schedules are stored in this browser. Settings are stored locally as well. XP is awarded only once for a correct exercise answer; watching videos never earns XP or unlocks content. Progress can be exported to or imported from a JSON file.
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+
+## Run and build locally
 
 ```bash
-npm install
-```
-
-**Note**: feel free to use the package manager of your choice.
-
-## Local Development
-
-```bash
+npm ci
 npm run start
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+Open the local URL printed by Docusaurus. Topic content lives in `docs/<subject>/<topic>.mdx`; follow [CONTRIBUTING.md](./CONTRIBUTING.md) or start from the [topic template](./templates/topic-template.mdx).
 
-## Build
+Before submitting a change, run:
 
 ```bash
+npm run typecheck
 npm run build
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Deployment
-
-Using SSH:
+The static output is written to `build/`. Preview that exact output with:
 
 ```bash
-USE_SSH=true npm run deploy
+npm run serve
 ```
 
-Not using SSH:
+## Accessibility and mobile checks
 
-```bash
-GIT_USER=<Your GitHub username> npm run deploy
-```
+- Check the home page, Settings, and a topic at a 360 px viewport width. Confirm that there is no horizontal page overflow and that controls remain usable by keyboard.
+- Run Lighthouse accessibility or Axe DevTools on the locally running site, including a topic page and Settings.
+- Check that image galleries open and close with the keyboard, return focus to the selected thumbnail, and have descriptive alt text.
 
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+## Deploy to GitHub Pages
+
+The workflow at `.github/workflows/deploy.yml` builds with Node.js 20 and deploys the `build/` artifact when changes are pushed to `main`; it can also be started manually.
+
+1. In the GitHub repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
+2. Push the workflow and site changes to the `main` branch.
+3. Open the repository’s **Actions** tab and confirm that the **Deploy Docusaurus to GitHub Pages** workflow completes successfully.
+4. Visit `https://tedy-abewa.github.io/Ethiopian-Curriculum-Mathematics-Grade-9-12/` and check the home page and a topic page. A deployed site that still shows the default Docusaurus starter means the new `main` branch changes have not been deployed.
+
+The `url`, `baseUrl`, `organizationName`, and `projectName` in `docusaurus.config.ts` are configured for this repository. Update those values if the repository or deployment URL changes. The `gh-pages` branch is generated deployment output; do not use it as the source branch for site edits.
+
+## Deploy to Vercel
+
+Import the repository into Vercel and use the included `vercel.json`. It installs dependencies with `npm ci`, builds with `npm run build`, and serves the `build/` directory. The Docusaurus config uses a root base URL on Vercel and the project path on GitHub Pages.
+
+## Content and video setup
+
+Replace the clearly marked `PLACEHOLDER_...` IDs in `src/constants/videos.ts` with actual 11-character YouTube video IDs. WatchCard handles invalid IDs, displays a thumbnail/link fallback, and loads the privacy-enhanced player only after a click. Review the `madeForKids` flag for each video before publishing.
+
+Release 1.1 adds per-topic personal notes, optional predict-then-watch prompts, targeted rescue clips after incorrect answers, a daily topic goal, and local spaced revision after 1, 3, 7, and 14 days. Students can watch without answering a prediction, and video activity never affects goals or revision.
+
+For new material, video policy details, image requirements, and report links, see [CONTRIBUTING.md](./CONTRIBUTING.md).

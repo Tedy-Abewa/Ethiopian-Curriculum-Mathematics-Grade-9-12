@@ -4,27 +4,96 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-color-primary: #5946c7;
+  --ifm-color-primary-dark: #4b39b5;
+  --ifm-color-primary-darker: #4434a9;
+  --ifm-color-primary-darkest: #382b8b;
+  --ifm-color-primary-light: #6856d2;
+  --ifm-color-primary-lighter: #7667da;
+  --ifm-color-primary-lightest: #988ce8;
   --ifm-code-font-size: 95%;
+  --ifm-font-size-base: 1rem;
+  --ifm-line-height-base: 1.7;
+  --ifm-heading-font-weight: 700;
+  --ifm-global-radius: 0.75rem;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-color-primary: #b7adff;
+  --ifm-color-primary-dark: #a093ff;
+  --ifm-color-primary-darker: #9182ff;
+  --ifm-color-primary-darkest: #6f5cf2;
+  --ifm-color-primary-light: #c8c0ff;
+  --ifm-color-primary-lighter: #d7d1ff;
+  --ifm-color-primary-lightest: #e8e5ff;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+body {
+  font-size: var(--ifm-font-size-base);
+}
+
+html[data-text-size='large'] {
+  --ifm-font-size-base: 1.125rem;
+}
+
+html[data-text-size='larger'] {
+  --ifm-font-size-base: 1.25rem;
+}
+
+html[data-animations='off'] *,
+html[data-animations='off'] *::before,
+html[data-animations='off'] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.markdown {
+  max-width: 72ch;
+}
+
+.navbar__link,
+.menu__link,
+.button {
+  min-height: 44px;
+}
+
+.footer__copyright {
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+[class*='subject-category--'] > .menu__list-item-collapsible > .menu__link {
+  border-inline-start: 3px solid var(--subject-accent, var(--ifm-color-primary));
+}
+
+.topic-status-banner {
+  width: fit-content;
+  margin: 0 0 1rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--ifm-color-warning-dark);
+  border-radius: 999px;
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+  font-weight: 700;
 }

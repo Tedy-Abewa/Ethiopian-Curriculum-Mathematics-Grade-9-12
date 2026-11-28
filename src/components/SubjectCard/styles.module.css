@@ -1,0 +1,75 @@
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 4px solid var(--subject-accent);
+  border-radius: 1rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--subject-soft);
+  font-size: 1.6rem;
+}
+
+.ring {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 4;
+}
+
+.track {
+  stroke: var(--ifm-color-emphasis-200);
+}
+
+.value {
+  transform: rotate(-90deg);
+  transform-origin: center;
+  stroke: var(--subject-accent);
+  stroke-linecap: round;
+}
+
+.ring text {
+  fill: var(--ifm-font-color-base);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.description {
+  flex: 1;
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.card a {
+  min-height: 44px;
+  align-self: flex-start;
+}

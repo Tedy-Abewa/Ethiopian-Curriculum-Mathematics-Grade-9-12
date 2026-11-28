@@ -1,0 +1,84 @@
+.journey {
+  position: sticky;
+  top: var(--ifm-navbar-height, 60px);
+  z-index: 4;
+  width: 100%;
+  margin: 0 0 1.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.9rem;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 0.4rem 1rem rgb(35 43 70 / 8%);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  margin: 0.35rem 0 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.step {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border-radius: 0.6rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: clamp(0.78rem, 2.4vw, 0.95rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.step:hover,
+.step:focus-visible {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.step[aria-current='step'] {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.marker {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 2px solid var(--ifm-color-emphasis-500);
+  border-radius: 50%;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.step[data-complete='true'] .marker {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-content-inverse);
+}
+
+@media (max-width: 420px) {
+  .steps {
+    gap: 0;
+  }
+
+  .step {
+    gap: 0.2rem;
+    padding: 0.3rem 0.15rem;
+  }
+}

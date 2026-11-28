@@ -1,0 +1,205 @@
+---
+title: Speed, distance, and time
+id: physics-speed-distance-time
+subject: physics
+unit: Mechanics
+status: published
+estimatedMinutes: 10
+summary: Use the relationship between speed, distance, and time to solve simple motion problems.
+sidebar_position: 1
+---
+
+import {VIDEO_LIBRARY} from '@site/src/constants/videos';
+
+export const quizQuestions = [
+  {
+    id: 'speed',
+    prompt: 'A vehicle travels 60 m in 10 s. What is its speed?',
+    correctOptionId: 'six-ms',
+    hint: 'Divide distance by time.',
+    explanation: '60 m divided by 10 s is 6 m/s.',
+    options: [
+      {id: 'six-ms', text: '6 m/s'},
+      {id: '50-ms', text: '50 m/s'},
+      {id: '600-ms', text: '600 m/s'},
+    ],
+  },
+  {
+    id: 'distance',
+    prompt: 'How far does an object travel at 5 m/s for 8 s?',
+    correctOptionId: '40-m',
+    hint: 'Distance equals speed multiplied by time.',
+    explanation: '5 m/s x 8 s = 40 m.',
+    options: [
+      {id: '40-m', text: '40 m'},
+      {id: '13-m', text: '13 m'},
+      {id: '0.625-m', text: '0.625 m'},
+    ],
+  },
+  {
+    id: 'time',
+    prompt: 'How long does a car take to travel 150 km at 50 km/h?',
+    correctOptionId: 'three-hours',
+    hint: 'Time equals distance divided by speed.',
+    explanation: '150 km divided by 50 km/h is 3 h.',
+    options: [
+      {id: 'three-hours', text: '3 h'},
+      {id: '100-hours', text: '100 h'},
+      {id: '7500-hours', text: '7500 h'},
+    ],
+  },
+  {
+    id: 'units',
+    prompt: 'What unit results from distance in metres divided by time in seconds?',
+    correctOptionId: 'metres-per-second',
+    hint: 'Write the distance unit over the time unit.',
+    explanation: 'Metres divided by seconds gives metres per second (m/s).',
+    options: [
+      {id: 'metres-per-second', text: 'm/s'},
+      {id: 'seconds-per-metre', text: 's/m'},
+      {id: 'metres-seconds', text: 'm x s'},
+    ],
+  },
+  {
+    id: 'average-speed',
+    prompt: 'A cyclist travels 100 km in 2 h. What is the average speed?',
+    correctOptionId: '50-kmh',
+    hint: 'Divide 100 km by 2 h.',
+    explanation: '100 km divided by 2 h is 50 km/h.',
+    options: [
+      {id: '50-kmh', text: '50 km/h'},
+      {id: '102-kmh', text: '102 km/h'},
+      {id: '200-kmh', text: '200 km/h'},
+    ],
+  },
+  {
+    id: 'formula',
+    prompt: 'Which formula gives speed?',
+    correctOptionId: 'distance-over-time',
+    hint: 'Compare how far something travels with how long it takes.',
+    explanation: 'Speed is calculated as distance divided by time.',
+    options: [
+      {id: 'distance-over-time', text: 'distance / time'},
+      {id: 'time-over-distance', text: 'time / distance'},
+      {id: 'distance-times-time', text: 'distance x time'},
+    ],
+  },
+];
+
+<TopicJourney topicId="physics-speed-distance-time" />
+
+# Speed, distance, and time
+
+Estimated study time: **10 minutes**
+
+<SpacedRevision topicId="physics-speed-distance-time" />
+
+## Study notes
+
+For steady motion, speed is the distance travelled divided by the time taken:
+
+`speed = distance / time`
+
+Rearrange the relationship to find the other quantities:
+
+- `distance = speed x time`
+- `time = distance / speed`
+
+Keep the units consistent. For example, metres divided by seconds gives metres per second (`m/s`); kilometres divided by hours gives kilometres per hour (`km/h`).
+
+<ReportProblem topicId="physics-speed-distance-time" section="notes" />
+<FollowAlongNotes topicId="physics-speed-distance-time" />
+
+## Practice
+
+### Fill in the blanks
+
+<FillBlank
+  id="speed-distance-fill"
+  topicId="physics-speed-distance-time"
+  prompt="Calculate the speed in each situation."
+  blanks={[
+    {
+      label: "A runner travels 120 m in 20 s. Speed = ? m/s",
+      acceptedAnswers: ["6", "6.0"],
+      hint: "Divide the distance by the time.",
+      explanation: "120 m / 20 s = 6 m/s.",
+    },
+    {
+      label: "A car travels 100 km in 2 h. Speed = ? km/h",
+      acceptedAnswers: ["50", "50.0"],
+      hint: "Use speed = distance / time.",
+      explanation: "100 km / 2 h = 50 km/h.",
+    },
+  ]}
+/>
+
+### Multiple choice
+
+<MCQ
+  id="speed-distance-mcq"
+  topicId="physics-speed-distance-time"
+  question="A cyclist travels 18 km in 3 hours. What is the average speed?"
+  hint="Divide 18 km by 3 hours, and keep the distance-per-time unit."
+  options={[
+    {
+      id: "six-kmh",
+      text: "6 km/h",
+      correct: true,
+      explanation: "18 km divided by 3 h equals 6 km/h.",
+    },
+    {
+      id: "21-kmh",
+      text: "21 km/h",
+      correct: false,
+      explanation: "Adding distance and time does not calculate speed.",
+    },
+    {
+      id: "54-kmh",
+      text: "54 km/h",
+      correct: false,
+      explanation: "Multiplying distance by time gives the wrong relationship and units.",
+    },
+  ]}
+/>
+
+### Worked example
+
+<WorkedExample
+  id="speed-distance-example"
+  topicId="physics-speed-distance-time"
+  title="Find the speed of an object that travels 180 m in 30 s"
+  steps={[
+    {
+      title: "Choose the relationship.",
+      text: "Speed = distance / time.",
+    },
+    {
+      title: "Substitute the values.",
+      text: "Speed = 180 m / 30 s.",
+    },
+    {
+      title: "Calculate and include units.",
+      text: "180 / 30 = 6, so the speed is 6 m/s.",
+    },
+  ]}
+/>
+
+<MiniQuiz
+  id="speed-distance-mini-quiz"
+  topicId="physics-speed-distance-time"
+  questions={quizQuestions}
+/>
+
+## Videos
+
+<PredictThenWatch
+  {...VIDEO_LIBRARY.speedDistance}
+  predictionId="speed-formula"
+  prompt="If an object travels the same distance in less time, what do you predict happens to its speed?"
+  suggestedAnswer="Its speed is greater because the same distance is covered in less time."
+/>
+
+## Images
+
+A distance-time diagram will be added in a later phase.

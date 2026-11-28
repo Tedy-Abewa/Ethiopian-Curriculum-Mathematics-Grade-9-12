@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title description">
+  <title id="title">Keep both sides of an equation balanced</title>
+  <desc id="description">A level balance scale holds x plus 5 on one side and 12 on the other.</desc>
+  <rect width="720" height="300" rx="28" fill="#f3f0ff"/>
+  <path d="M360 62v155M240 217h240M320 252h80" fill="none" stroke="#382b8b" stroke-linecap="round" stroke-width="12"/>
+  <path d="M170 100h380M205 100l-46 93h92zM515 100l-46 93h92z" fill="none" stroke="#5946c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  <path d="M159 193h92M469 193h92" stroke="#5946c7" stroke-linecap="round" stroke-width="10"/>
+  <text x="205" y="157" fill="#24213b" font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">x + 5</text>
+  <text x="515" y="157" fill="#24213b" font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">12</text>
+</svg>

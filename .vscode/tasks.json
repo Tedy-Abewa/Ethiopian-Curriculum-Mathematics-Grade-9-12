@@ -1,0 +1,35 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Typecheck release 1.1",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"typecheck"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Build release 1.1",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Temporary content check",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"check-content"
+			],
+			"isBackground": false
+		}
+	]
+}

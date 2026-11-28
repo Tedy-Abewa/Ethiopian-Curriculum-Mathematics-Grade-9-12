@@ -1,0 +1,134 @@
+.card {
+  width: 100%;
+  max-width: 42rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 1.25rem;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 0.75rem 2rem rgb(35 43 70 / 7%);
+}
+
+.title {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.thumbnailButton,
+.player,
+.thumbnailFallback {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.9rem;
+  background: var(--ifm-color-emphasis-200);
+}
+
+.thumbnailButton {
+  min-height: 270px;
+  padding: 0;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+}
+
+.thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  object-fit: cover;
+}
+
+.playIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 3.75rem;
+  height: 3.75rem;
+  transform: translate(-50%, -50%);
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #24213b;
+  font-size: 1.4rem;
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 25%);
+}
+
+.thumbnailButton:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+.player {
+  min-height: 270px;
+  aspect-ratio: 16 / 9;
+}
+
+.player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  border: 0;
+}
+
+.thumbnailFallback {
+  display: grid;
+  min-height: 270px;
+  padding: 1rem;
+  place-items: center;
+  color: var(--ifm-font-color-base);
+  text-align: center;
+}
+
+.youtubeLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+  font-weight: 700;
+}
+
+.externalMark {
+  font-size: 1.15em;
+}
+
+.watchState {
+  margin: 0.6rem 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+.engagement {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.85rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.engagement h4 {
+  margin-bottom: 0.4rem;
+}
+
+.engagementLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.engagementLinks a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.engagement button {
+  min-height: 44px;
+}

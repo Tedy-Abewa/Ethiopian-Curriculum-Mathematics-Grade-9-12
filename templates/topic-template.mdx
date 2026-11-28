@@ -1,0 +1,165 @@
+---
+title: {{titleYaml}}
+id: {{topicId}}
+subject: {{subjectId}}
+unit: "{{unit}}"
+status: draft
+estimatedMinutes: {{estimatedMinutes}}
+summary: {{summaryYaml}}
+sidebar_position: 1
+---
+
+import {VIDEO_LIBRARY} from '@site/src/constants/videos';
+
+export const quizQuestions = [
+  {
+    id: 'key-idea',
+    prompt: 'Which statement best describes the key idea?',
+    correctOptionId: 'key-idea',
+    hint: 'Look for the rule that matches the notes.',
+    explanation: 'Replace this sample with a topic-specific explanation.',
+    options: [
+      {id: 'key-idea', text: 'The statement that matches the topic notes.'},
+      {id: 'wrong-rule', text: 'A statement that changes the key rule.'},
+    ],
+  },
+  {
+    id: 'example',
+    prompt: 'What should you do first in a worked problem?',
+    correctOptionId: 'read',
+    hint: 'Start by identifying what the question asks.',
+    explanation: 'Read the question and identify the known information.',
+    options: [
+      {id: 'read', text: 'Identify what is known and what is asked.'},
+      {id: 'guess', text: 'Choose a result without checking the information.'},
+    ],
+  },
+  {
+    id: 'check',
+    prompt: 'Why is it useful to check an answer?',
+    correctOptionId: 'verify',
+    hint: 'A check helps catch mistakes.',
+    explanation: 'Checking confirms that the result fits the original question.',
+    options: [
+      {id: 'verify', text: 'To confirm the result fits the question.'},
+      {id: 'skip', text: 'There is no reason to check a result.'},
+    ],
+  },
+  {
+    id: 'units',
+    prompt: 'What should you do with units in a calculation?',
+    correctOptionId: 'include',
+    hint: 'Units describe what a number measures.',
+    explanation: 'Keep appropriate units with measured quantities.',
+    options: [
+      {id: 'include', text: 'Keep the appropriate units.'},
+      {id: 'remove', text: 'Remove all units before interpreting the result.'},
+    ],
+  },
+  {
+    id: 'explain',
+    prompt: 'What makes a solution easier to follow?',
+    correctOptionId: 'steps',
+    hint: 'Show how you reached the result.',
+    explanation: 'Clear steps make the reasoning easier to review.',
+    options: [
+      {id: 'steps', text: 'Show the reasoning in clear steps.'},
+      {id: 'hide', text: 'Hide the reasoning and show only a guess.'},
+    ],
+  },
+];
+
+<TopicJourney topicId="{{topicId}}" />
+
+# {{title}}
+
+Estimated study time: **{{estimatedMinutes}} minutes**
+
+<SpacedRevision topicId="{{topicId}}" />
+
+## Study notes
+
+Write concise notes, introduce one idea at a time, and explain key terms.
+
+<ReportProblem topicId="{{topicId}}" section="notes" />
+<FollowAlongNotes topicId="{{topicId}}" />
+
+## Practice
+
+<FillBlank
+  id="{{topicId}}-fill"
+  topicId="{{topicId}}"
+  prompt="Complete the example."
+  blanks={[
+    {
+      label: "Replace this with a topic question",
+      acceptedAnswers: ["answer"],
+      hint: "Add a short hint.",
+      explanation: "Explain the correct answer.",
+    },
+  ]}
+/>
+
+<MCQ
+  id="{{topicId}}-choice"
+  topicId="{{topicId}}"
+  question="Which statement is correct?"
+  hint="Review the key idea in the notes."
+  options={[
+    {
+      id: "correct",
+      text: "The statement that matches the key idea.",
+      correct: true,
+      explanation: "Explain why this option is correct.",
+    },
+    {
+      id: "incorrect",
+      text: "A statement that does not match the key idea.",
+      correct: false,
+      explanation: "Explain why this option is incorrect.",
+    },
+  ]}
+/>
+
+<WorkedExample
+  id="{{topicId}}-example"
+  topicId="{{topicId}}"
+  title="Replace with a worked example"
+  steps={[
+    {title: "Identify", text: "Identify the information in the question."},
+    {title: "Solve", text: "Show one clear step toward the solution."},
+    {title: "Check", text: "Check that the result answers the question."},
+  ]}
+/>
+
+<MiniQuiz
+  id="{{topicId}}-quiz"
+  topicId="{{topicId}}"
+  questions={quizQuestions}
+/>
+
+## Videos
+
+Replace the placeholder ID in `src/constants/videos.ts` before publishing.
+Students may watch without answering a prediction.
+
+<PredictThenWatch
+  {...VIDEO_LIBRARY.{{videoKey}}}
+  predictionId="{{topicId}}-prediction"
+  prompt="What do you predict will happen?"
+  suggestedAnswer="Replace with a concise explanation."
+/>
+
+## Images
+
+Replace this sample image or remove the gallery if the topic needs no images.
+
+<Images
+  images={[
+    {
+      src: "/img/equation-balance.svg",
+      alt: "Replace with a description of the image.",
+      caption: "Replace with a helpful caption.",
+    },
+  ]}
+/>

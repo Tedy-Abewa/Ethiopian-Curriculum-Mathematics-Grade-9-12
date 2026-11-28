@@ -1,0 +1,80 @@
+.main {
+  width: min(100% - 2rem, 70rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) 0;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.eyebrow {
+  color: var(--ifm-color-primary-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.8rem;
+}
+
+.stats article {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.9rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.stats strong {
+  font-size: 1.5rem;
+}
+
+.chartSection {
+  margin-top: 2.2rem;
+}
+
+.activityCharts,
+.strengthGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+}
+
+.strengthGrid > div {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 1rem;
+}
+
+.strengthGrid ol {
+  display: grid;
+  gap: 0.7rem;
+  padding-inline-start: 1.5rem;
+}
+
+.strengthGrid li span {
+  display: block;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+.empty {
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 1rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.empty .button {
+  min-height: 44px;
+}

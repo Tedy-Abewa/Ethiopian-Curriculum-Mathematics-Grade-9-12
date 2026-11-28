@@ -1,0 +1,82 @@
+.quiz {
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 1rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.quiz h3 {
+  margin-bottom: 0.4rem;
+}
+
+.questionList,
+.reviewList {
+  display: grid;
+  gap: 1.2rem;
+  padding-left: 1.4rem;
+}
+
+.question {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.question legend {
+  width: 100%;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+.option {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.option input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  accent-color: var(--ifm-color-primary);
+}
+
+.option:focus-within {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.quiz button {
+  min-height: 44px;
+}
+
+.masteredBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.masteredBadge span {
+  color: var(--ifm-color-primary);
+}
+
+.explanation {
+  margin: 0.4rem 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}

@@ -1,0 +1,136 @@
+.main {
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3rem) 0 4rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+  border-radius: 1.25rem;
+  border-inline-start: 0.6rem solid var(--subject-accent);
+  background: var(--subject-soft);
+}
+
+.heroText h1 {
+  margin: 0 0 0.5rem;
+}
+
+.heroText > p:last-child {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.subjectIcon {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.3rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.heroStats {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+  text-align: end;
+}
+
+.hero > a,
+.hero > .emptyText,
+.hero > .mastered,
+.hero > .weakLink {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.hero > a.button {
+  min-height: 48px;
+}
+
+.mastered {
+  margin: 0;
+  font-weight: 800;
+}
+
+.weakLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.topicSection,
+.videoSection {
+  margin-top: 2.5rem;
+}
+
+.sectionHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sectionHeading label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.sectionHeading select {
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--ifm-color-emphasis-500);
+  border-radius: 0.5rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.filters button {
+  min-height: 44px;
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-primary-contrast-foreground);
+}
+
+.topicGrid,
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.videoGrid > * {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .heroStats {
+    text-align: start;
+  }
+}

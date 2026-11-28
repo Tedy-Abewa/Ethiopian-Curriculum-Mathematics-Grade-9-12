@@ -1,0 +1,156 @@
+.gallery {
+  margin: 1.5rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.item {
+  margin: 0;
+}
+
+.thumbnailButton {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.9rem;
+  background: var(--ifm-background-surface-color);
+  cursor: zoom-in;
+}
+
+.thumbnailButton img {
+  display: block;
+  width: 100%;
+  max-height: 22rem;
+  object-fit: cover;
+}
+
+.thumbnailButton:focus-visible,
+.closeButton:focus-visible,
+.navigation:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+.item figcaption {
+  margin-top: 0.4rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 1rem;
+}
+
+.dialog {
+  width: min(96vw, 72rem);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 82%);
+}
+
+.viewer {
+  position: relative;
+  display: grid;
+  min-height: 10rem;
+  place-items: center;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.largeFigure {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+}
+
+.largeFigure img {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+
+.largeFigure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  line-height: 1.5;
+}
+
+.counter {
+  color: var(--ifm-color-emphasis-700);
+}
+
+.closeButton,
+.navigation {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 50%;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.closeButton {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.navigation {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.previous {
+  left: 0.75rem;
+}
+
+.next {
+  right: 0.75rem;
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--ifm-color-danger);
+  background: var(--ifm-color-danger-contrast-background);
+}
+
+@media (max-width: 520px) {
+  .viewer {
+    padding: 3.5rem 0.5rem 1rem;
+  }
+
+  .previous {
+    left: 0.4rem;
+  }
+
+  .next {
+    right: 0.4rem;
+  }
+}

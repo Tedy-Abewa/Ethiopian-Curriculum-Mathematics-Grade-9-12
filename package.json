@@ -4,8 +4,16 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
+    "prestart": "npm run check-content && node scripts/generate-content-data.mjs",
     "start": "docusaurus start",
+    "prebuild": "npm run check-content && node scripts/generate-content-data.mjs --production",
     "build": "docusaurus build",
+    "pretypecheck": "node scripts/generate-content-data.mjs",
+    "typecheck": "tsc --noEmit",
+    "check-content": "node scripts/check-content.mjs",
+    "generate-content": "node scripts/generate-content-data.mjs",
+    "new:subject": "node scripts/new-subject.mjs && node scripts/generate-content-data.mjs",
+    "new:topic": "node scripts/new-topic.mjs && node scripts/generate-content-data.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -17,6 +25,7 @@
     "@docusaurus/core": "3.10.2",
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "^0.55.3",
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
     "prism-react-renderer": "^2.3.0",
@@ -25,7 +34,9 @@
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
-    "@docusaurus/types": "3.10.2"
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "typescript": "^5.8.3"
   },
   "browserslist": {
     "production": [

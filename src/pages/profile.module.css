@@ -1,0 +1,280 @@
+.main {
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) 0;
+}
+
+.pageHeader {
+  margin-bottom: 1.5rem;
+}
+
+.pageHeader h1 {
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  color: var(--ifm-color-primary-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.profileCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 1rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.avatar {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 2rem;
+}
+
+.identity h2 {
+  margin: 0 0 0.25rem;
+}
+
+.identity p {
+  margin: 0.15rem 0;
+}
+
+.profileCard > button {
+  min-height: 44px;
+}
+
+.editForm {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: 0.45rem 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.editForm label {
+  grid-column: span 1;
+  font-weight: 700;
+}
+
+.editForm input,
+.editForm select {
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--ifm-color-emphasis-500);
+  border-radius: 0.5rem;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+}
+
+.editForm button {
+  min-height: 44px;
+}
+
+.section,
+.dataSection {
+  margin-top: 2.2rem;
+}
+
+.stats,
+.badges,
+.subjectProgress {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.85rem;
+}
+
+.stats article,
+.badge,
+.subjectCard,
+.dataSection {
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.9rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.stats article {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stats strong {
+  font-size: 1.5rem;
+}
+
+.badge {
+  border-top: 4px solid var(--ifm-color-emphasis-400);
+}
+
+.badge[data-earned='true'] {
+  border-top-color: var(--ifm-color-primary);
+}
+
+.badge > span {
+  font-size: 1.5rem;
+}
+
+.badge h3 {
+  margin: 0.4rem 0;
+  font-size: 1.05rem;
+}
+
+.badge p {
+  min-height: 2.5em;
+  margin-bottom: 0.5rem;
+}
+
+.subjectCard h3 {
+  font-size: 1.05rem;
+}
+
+.subjectCard p {
+  margin: 0.35rem 0;
+}
+
+.favourites,
+.preferences {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.favourites label,
+.preferences > label,
+.preferences fieldset label {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.preferences fieldset {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.65rem;
+}
+
+.preferences input,
+.favourites input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  accent-color: var(--ifm-color-primary);
+}
+
+.list {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.7rem;
+}
+
+.list time {
+  display: block;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+}
+
+.list a {
+  min-height: 44px;
+}
+
+.dataSection {
+  margin-bottom: 2rem;
+}
+
+.dataActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.dataActions > button,
+.importLabel {
+  min-height: 44px;
+}
+
+.importLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.importLabel input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.importLabel:focus-within {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 2px solid var(--ifm-color-warning-dark);
+  border-radius: 0.8rem;
+}
+
+.confirm h3,
+.confirm p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.confirm button {
+  min-height: 44px;
+}
+
+.message {
+  position: sticky;
+  bottom: 1rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .profileCard {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .profileCard > button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

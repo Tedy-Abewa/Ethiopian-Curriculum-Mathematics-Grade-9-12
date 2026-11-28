@@ -1,0 +1,36 @@
+.revision {
+  margin: 1.25rem 0;
+  padding: clamp(1rem, 3vw, 1.35rem);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 1rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.revision h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.notesLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0.5rem 0;
+}
+
+.actions button {
+  min-height: 44px;
+}
+
+.note {
+  margin: 0.5rem 0 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.95rem;
+}
