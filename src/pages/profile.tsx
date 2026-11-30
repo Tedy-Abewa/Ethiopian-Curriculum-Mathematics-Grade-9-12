@@ -10,7 +10,11 @@ import {
   type ReactElement,
 } from 'react';
 import ExerciseFeedback from '@site/src/components/ExerciseFeedback';
-import {useLearningTools} from '@site/src/context/LearningToolsContext';
+import {
+  isLearningToolsData,
+  useLearningTools,
+  type LearningToolsData,
+} from '@site/src/context/LearningToolsContext';
 import {
   isProfileData,
   useProfile,
@@ -54,7 +58,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 type Badge = {id: string; title: string; description: string; earned: boolean};
 
-export default function ProfilePage(): ReactElement {
+function ProfileContent(): ReactElement {
   const {colorMode, setColorMode} = useColorMode();
   const {profile, ready: profileReady, storageError: profileError, updateProfile, replaceProfile, resetProfile} = useProfile();
   const {progress, ready: progressReady, replaceProgress, resetProgress} = useProgress();
@@ -247,317 +251,323 @@ export default function ProfilePage(): ReactElement {
   const reports = [...profile.reports].reverse();
 
   return (
+    <main className={styles.main}>
+      <header className={styles.pageHeader}>
+        <p className={styles.eyebrow}>Your learning space</p>
+        <h1>My Profile</h1>
+      </header>
+      {!profileReady || !progressReady || !toolsReady ? (
+        <p role="status">Loading your profile…</p>
+      ) : (
+        <>
+          <section className={styles.profileCard} aria-labelledby="profile-card-title">
+            <div
+              className={styles.avatar}
+              style={{backgroundColor: profile.avatarColor}}
+              aria-hidden="true">
+              {profile.avatarEmoji}
+            </div>
+            <div className={styles.identity}>
+              <h2 id="profile-card-title">{profile.displayName || 'Your learning profile'}</h2>
+              <p>{profile.level}</p>
+              <p>
+                Learning since:{' '}
+                {profile.learningSince ?? 'Set up your profile to begin'}
+              </p>
+            </div>
+            <button
+              className="button button--secondary"
+              type="button"
+              onClick={() => setEditing((current) => !current)}>
+              {editing ? 'Cancel editing' : 'Edit profile'}
+            </button>
+            {editing && (
+              <form className={styles.editForm} onSubmit={saveProfile}>
+                <label htmlFor="profile-name">Display name</label>
+                <input
+                  id="profile-name"
+                  value={name}
+                  maxLength={60}
+                  onChange={(event) => setName(event.target.value)}
+                />
+                <label htmlFor="profile-level">Level or grade</label>
+                <select
+                  id="profile-level"
+                  value={level}
+                  onChange={(event) => setLevel(event.target.value)}>
+                  {PROFILE_LEVELS.map((option) => (
+                    <option key={option}>{option}</option>
+                  ))}
+                </select>
+                <label htmlFor="profile-avatar">Avatar emoji</label>
+                <select
+                  id="profile-avatar"
+                  value={avatar}
+                  onChange={(event) => setAvatar(event.target.value)}>
+                  {PROFILE_AVATARS.map((option) => (
+                    <option key={option}>{option}</option>
+                  ))}
+                </select>
+                <label htmlFor="profile-avatar-color">Avatar colour</label>
+                <select
+                  id="profile-avatar-color"
+                  value={avatarColor}
+                  onChange={(event) => setAvatarColor(event.target.value)}>
+                  {PROFILE_AVATAR_COLORS.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+                <button className="button button--primary" type="submit">
+                  Save profile
+                </button>
+              </form>
+            )}
+          </section>
+
+          <section className={styles.section} aria-labelledby="profile-stats">
+            <h2 id="profile-stats">Your stats</h2>
+            <div className={styles.stats}>
+              <article><strong>{completedTopics}</strong><span>Topics completed</span></article>
+              <article><strong>{quizzesPassed}</strong><span>Quizzes passed</span></article>
+              {!settings.hideStreakAndXp && (
+                <>
+                  <article><strong>{progress.streak.current}</strong><span>Current streak</span></article>
+                  <article><strong>{progress.xp}</strong><span>Total XP</span></article>
+                </>
+              )}
+              <article>
+                <strong>{videosFinished}</strong>
+                <span>Videos finished (measured in this browser)</span>
+              </article>
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="badge-title">
+            <h2 id="badge-title">Badges</h2>
+            <p>Badges are earned through learning and practice, never by watching or engaging with videos.</p>
+            <div className={styles.badges}>
+              {badges.map((badge) => (
+                <article
+                  className={styles.badge}
+                  data-earned={badge.earned}
+                  key={badge.id}
+                  aria-label={`${badge.title}: ${badge.earned ? 'earned' : 'locked'}`}>
+                  <span aria-hidden="true">{badge.earned ? '★' : '◇'}</span>
+                  <h3>{badge.title}</h3>
+                  <p>{badge.description}</p>
+                  <strong>{badge.earned ? 'Earned' : 'Locked'}</strong>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="subject-progress-title">
+            <h2 id="subject-progress-title">Subject progress</h2>
+            <div className={styles.subjectProgress}>
+              {SUBJECTS.map((subject) => {
+                const metrics = getSubjectMetrics(subject.id, progress);
+                const strongest = TOPICS.find((topic) => topic.id === metrics.strongestTopicId);
+                const weakest = TOPICS.find((topic) => topic.id === metrics.weakestTopicId);
+                return (
+                  <article className={styles.subjectCard} key={subject.id}>
+                    <h3><span aria-hidden="true">{subject.icon}</span> {subject.name}</h3>
+                    <p>{metrics.percentComplete}% complete · {metrics.accuracy ?? '—'}% accuracy</p>
+                    <p>Strongest: {strongest?.title ?? 'Not enough practice yet'}</p>
+                    <p>Needs practice: {weakest?.title ?? 'Not enough practice yet'}</p>
+                    <Link to={`/subjects/${subject.id}`}>Open {subject.name}</Link>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="favourites-title">
+            <h2 id="favourites-title">Favourite subjects</h2>
+            <p>These appear first in My subjects on the home page.</p>
+            <div className={styles.favourites}>
+              {SUBJECTS.map((subject) => (
+                <label key={subject.id}>
+                  <input
+                    type="checkbox"
+                    checked={profile.favouriteSubjectIds.includes(subject.id)}
+                    onChange={() => toggleFavourite(subject.id)}
+                  />
+                  <span>{subject.icon} {subject.name}</span>
+                </label>
+              ))}
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="weakspots-title">
+            <h2 id="weakspots-title">Weak spots</h2>
+            {weakSpots.length === 0 ? (
+              <p>No weak spots saved yet. Try a worked example and mark “I didn’t” if you want to revisit it.</p>
+            ) : (
+              <ul className={styles.list}>
+                {weakSpots.map((spot) => {
+                  const topic = TOPICS.find((item) => item.id === spot.topicId);
+                  return (
+                    <li key={`${spot.topicId}-${spot.id}`}>
+                      <span>{spot.title} · {topic?.title ?? 'Topic unavailable'}</span>
+                      {topic && (
+                        <Link className="button button--secondary" to={`${topic.route}#practice`}>
+                          Practise now
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          <section className={styles.section} aria-labelledby="reports-title">
+            <h2 id="reports-title">My reports</h2>
+            {reports.length === 0 ? (
+              <p>You have not saved a report link yet.</p>
+            ) : (
+              <>
+                <p>These are the pre-filled GitHub issue forms you chose to open.</p>
+                <ul className={styles.list}>
+                  {reports.map((report) => (
+                    <li key={report.id}>
+                      <span>
+                        {report.title}{' '}
+                        <time dateTime={report.createdAt}>
+                          {new Date(report.createdAt).toLocaleString()}
+                        </time>
+                      </span>
+                      <a className="button button--secondary" href={report.url} target="_blank" rel="noopener noreferrer">
+                        Open saved issue form
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+
+          <section className={styles.section} aria-labelledby="preferences-title">
+            <h2 id="preferences-title">Preferences</h2>
+            <div className={styles.preferences}>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={colorMode === 'dark'}
+                  onChange={(event) => setColorMode(event.target.checked ? 'dark' : 'light')}
+                />
+                <span>Dark mode</span>
+              </label>
+              <fieldset>
+                <legend>Text size</legend>
+                {([
+                  ['standard', 'Standard (16 px)'],
+                  ['large', 'Large (18 px)'],
+                  ['larger', 'Larger (20 px)'],
+                ] as const).map(([value, label]) => (
+                  <label key={value}>
+                    <input
+                      type="radio"
+                      name="profile-text-size"
+                      checked={settings.textSize === value}
+                      onChange={() => updateSettings({textSize: value})}
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={settings.animationsEnabled}
+                  onChange={(event) => updateSettings({animationsEnabled: event.target.checked})}
+                />
+                <span>Allow animations (device reduced-motion still takes priority)</span>
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={settings.hideStreakAndXp}
+                  onChange={(event) => updateSettings({hideStreakAndXp: event.target.checked})}
+                />
+                <span>Hide streak and XP</span>
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={profile.extendedChallengeTime}
+                  onChange={(event) =>
+                    showResult(
+                      updateProfile({extendedChallengeTime: event.target.checked}),
+                      'Challenge-time preference saved.',
+                    )
+                  }
+                />
+                <span>Use extended time for challenges (saved for release 1.1)</span>
+              </label>
+            </div>
+            {(profileError || settingsError) && (
+              <ExerciseFeedback kind="caution">
+                {[profileError, settingsError].filter(Boolean).join(' ')}
+              </ExerciseFeedback>
+            )}
+          </section>
+
+          <section className={styles.dataSection} aria-labelledby="data-title">
+            <h2 id="data-title">Your data</h2>
+            <p>Your data stays in this browser. Export it to move it to another device.</p>
+            <div className={styles.dataActions}>
+              <button className="button button--secondary" type="button" onClick={exportData}>
+                Export my data
+              </button>
+              <label className={`button button--secondary ${styles.importLabel}`}>
+                Import data
+                <input
+                  ref={fileInput}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={importData}
+                />
+              </label>
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={() => setConfirmReset(true)}>
+                Reset everything
+              </button>
+            </div>
+            {confirmReset && (
+              <div className={styles.confirm} role="group" aria-labelledby="reset-confirm-title">
+                <h3 id="reset-confirm-title">Reset all data in this browser?</h3>
+                <p>This clears your profile, progress, settings, notes, predictions, and revision schedule.</p>
+                <button className="button button--danger" type="button" onClick={resetEverything}>
+                  Yes, reset everything
+                </button>
+                <button className="button button--secondary" type="button" onClick={() => setConfirmReset(false)}>
+                  Keep my data
+                </button>
+              </div>
+            )}
+          </section>
+        </>
+      )}
+      {message && (
+        <div className={styles.message} role="status">
+          <ExerciseFeedback kind={message.kind}>{message.text}</ExerciseFeedback>
+        </div>
+      )}
+    </main>
+  );
+}
+
+export default function ProfilePage(): ReactElement {
+  return (
     <Layout>
       <Head>
         <title>My Profile | Study Space</title>
         <meta name="description" content="Manage your local learning profile and data." />
       </Head>
-      <main className={styles.main}>
-        <header className={styles.pageHeader}>
-          <p className={styles.eyebrow}>Your learning space</p>
-          <h1>My Profile</h1>
-        </header>
-        {!profileReady || !progressReady || !toolsReady ? (
-          <p role="status">Loading your profile…</p>
-        ) : (
-          <>
-            <section className={styles.profileCard} aria-labelledby="profile-card-title">
-              <div
-                className={styles.avatar}
-                style={{backgroundColor: profile.avatarColor}}
-                aria-hidden="true">
-                {profile.avatarEmoji}
-              </div>
-              <div className={styles.identity}>
-                <h2 id="profile-card-title">{profile.displayName || 'Your learning profile'}</h2>
-                <p>{profile.level}</p>
-                <p>
-                  Learning since:{' '}
-                  {profile.learningSince ?? 'Set up your profile to begin'}
-                </p>
-              </div>
-              <button
-                className="button button--secondary"
-                type="button"
-                onClick={() => setEditing((current) => !current)}>
-                {editing ? 'Cancel editing' : 'Edit profile'}
-              </button>
-              {editing && (
-                <form className={styles.editForm} onSubmit={saveProfile}>
-                  <label htmlFor="profile-name">Display name</label>
-                  <input
-                    id="profile-name"
-                    value={name}
-                    maxLength={60}
-                    onChange={(event) => setName(event.target.value)}
-                  />
-                  <label htmlFor="profile-level">Level or grade</label>
-                  <select
-                    id="profile-level"
-                    value={level}
-                    onChange={(event) => setLevel(event.target.value)}>
-                    {PROFILE_LEVELS.map((option) => (
-                      <option key={option}>{option}</option>
-                    ))}
-                  </select>
-                  <label htmlFor="profile-avatar">Avatar emoji</label>
-                  <select
-                    id="profile-avatar"
-                    value={avatar}
-                    onChange={(event) => setAvatar(event.target.value)}>
-                    {PROFILE_AVATARS.map((option) => (
-                      <option key={option}>{option}</option>
-                    ))}
-                  </select>
-                  <label htmlFor="profile-avatar-color">Avatar colour</label>
-                  <select
-                    id="profile-avatar-color"
-                    value={avatarColor}
-                    onChange={(event) => setAvatarColor(event.target.value)}>
-                    {PROFILE_AVATAR_COLORS.map((option) => (
-                      <option key={option} value={option}>{option}</option>
-                    ))}
-                  </select>
-                  <button className="button button--primary" type="submit">
-                    Save profile
-                  </button>
-                </form>
-              )}
-            </section>
-
-            <section className={styles.section} aria-labelledby="profile-stats">
-              <h2 id="profile-stats">Your stats</h2>
-              <div className={styles.stats}>
-                <article><strong>{completedTopics}</strong><span>Topics completed</span></article>
-                <article><strong>{quizzesPassed}</strong><span>Quizzes passed</span></article>
-                {!settings.hideStreakAndXp && (
-                  <>
-                    <article><strong>{progress.streak.current}</strong><span>Current streak</span></article>
-                    <article><strong>{progress.xp}</strong><span>Total XP</span></article>
-                  </>
-                )}
-                <article>
-                  <strong>{videosFinished}</strong>
-                  <span>Videos finished (measured in this browser)</span>
-                </article>
-              </div>
-            </section>
-
-            <section className={styles.section} aria-labelledby="badge-title">
-              <h2 id="badge-title">Badges</h2>
-              <p>Badges are earned through learning and practice, never by watching or engaging with videos.</p>
-              <div className={styles.badges}>
-                {badges.map((badge) => (
-                  <article
-                    className={styles.badge}
-                    data-earned={badge.earned}
-                    key={badge.id}
-                    aria-label={`${badge.title}: ${badge.earned ? 'earned' : 'locked'}`}>
-                    <span aria-hidden="true">{badge.earned ? '★' : '◇'}</span>
-                    <h3>{badge.title}</h3>
-                    <p>{badge.description}</p>
-                    <strong>{badge.earned ? 'Earned' : 'Locked'}</strong>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            <section className={styles.section} aria-labelledby="subject-progress-title">
-              <h2 id="subject-progress-title">Subject progress</h2>
-              <div className={styles.subjectProgress}>
-                {SUBJECTS.map((subject) => {
-                  const metrics = getSubjectMetrics(subject.id, progress);
-                  const strongest = TOPICS.find((topic) => topic.id === metrics.strongestTopicId);
-                  const weakest = TOPICS.find((topic) => topic.id === metrics.weakestTopicId);
-                  return (
-                    <article className={styles.subjectCard} key={subject.id}>
-                      <h3><span aria-hidden="true">{subject.icon}</span> {subject.name}</h3>
-                      <p>{metrics.percentComplete}% complete · {metrics.accuracy ?? '—'}% accuracy</p>
-                      <p>Strongest: {strongest?.title ?? 'Not enough practice yet'}</p>
-                      <p>Needs practice: {weakest?.title ?? 'Not enough practice yet'}</p>
-                      <Link to={`/subjects/${subject.id}`}>Open {subject.name}</Link>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className={styles.section} aria-labelledby="favourites-title">
-              <h2 id="favourites-title">Favourite subjects</h2>
-              <p>These appear first in My subjects on the home page.</p>
-              <div className={styles.favourites}>
-                {SUBJECTS.map((subject) => (
-                  <label key={subject.id}>
-                    <input
-                      type="checkbox"
-                      checked={profile.favouriteSubjectIds.includes(subject.id)}
-                      onChange={() => toggleFavourite(subject.id)}
-                    />
-                    <span>{subject.icon} {subject.name}</span>
-                  </label>
-                ))}
-              </div>
-            </section>
-
-            <section className={styles.section} aria-labelledby="weakspots-title">
-              <h2 id="weakspots-title">Weak spots</h2>
-              {weakSpots.length === 0 ? (
-                <p>No weak spots saved yet. Try a worked example and mark “I didn’t” if you want to revisit it.</p>
-              ) : (
-                <ul className={styles.list}>
-                  {weakSpots.map((spot) => {
-                    const topic = TOPICS.find((item) => item.id === spot.topicId);
-                    return (
-                      <li key={`${spot.topicId}-${spot.id}`}>
-                        <span>{spot.title} · {topic?.title ?? 'Topic unavailable'}</span>
-                        {topic && (
-                          <Link className="button button--secondary" to={`${topic.route}#practice`}>
-                            Practise now
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
-
-            <section className={styles.section} aria-labelledby="reports-title">
-              <h2 id="reports-title">My reports</h2>
-              {reports.length === 0 ? (
-                <p>You have not saved a report link yet.</p>
-              ) : (
-                <>
-                  <p>These are the pre-filled GitHub issue forms you chose to open.</p>
-                  <ul className={styles.list}>
-                    {reports.map((report) => (
-                      <li key={report.id}>
-                        <span>
-                          {report.title}{' '}
-                          <time dateTime={report.createdAt}>
-                            {new Date(report.createdAt).toLocaleString()}
-                          </time>
-                        </span>
-                        <a className="button button--secondary" href={report.url} target="_blank" rel="noopener noreferrer">
-                          Open saved issue form
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </section>
-
-            <section className={styles.section} aria-labelledby="preferences-title">
-              <h2 id="preferences-title">Preferences</h2>
-              <div className={styles.preferences}>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={colorMode === 'dark'}
-                    onChange={(event) => setColorMode(event.target.checked ? 'dark' : 'light')}
-                  />
-                  <span>Dark mode</span>
-                </label>
-                <fieldset>
-                  <legend>Text size</legend>
-                  {([
-                    ['standard', 'Standard (16 px)'],
-                    ['large', 'Large (18 px)'],
-                    ['larger', 'Larger (20 px)'],
-                  ] as const).map(([value, label]) => (
-                    <label key={value}>
-                      <input
-                        type="radio"
-                        name="profile-text-size"
-                        checked={settings.textSize === value}
-                        onChange={() => updateSettings({textSize: value})}
-                      />
-                      <span>{label}</span>
-                    </label>
-                  ))}
-                </fieldset>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={settings.animationsEnabled}
-                    onChange={(event) => updateSettings({animationsEnabled: event.target.checked})}
-                  />
-                  <span>Allow animations (device reduced-motion still takes priority)</span>
-                </label>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={settings.hideStreakAndXp}
-                    onChange={(event) => updateSettings({hideStreakAndXp: event.target.checked})}
-                  />
-                  <span>Hide streak and XP</span>
-                </label>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={profile.extendedChallengeTime}
-                    onChange={(event) =>
-                      showResult(
-                        updateProfile({extendedChallengeTime: event.target.checked}),
-                        'Challenge-time preference saved.',
-                      )
-                    }
-                  />
-                  <span>Use extended time for challenges (saved for release 1.1)</span>
-                </label>
-              </div>
-              {(profileError || settingsError) && (
-                <ExerciseFeedback kind="caution">
-                  {[profileError, settingsError].filter(Boolean).join(' ')}
-                </ExerciseFeedback>
-              )}
-            </section>
-
-            <section className={styles.dataSection} aria-labelledby="data-title">
-              <h2 id="data-title">Your data</h2>
-              <p>Your data stays in this browser. Export it to move it to another device.</p>
-              <div className={styles.dataActions}>
-                <button className="button button--secondary" type="button" onClick={exportData}>
-                  Export my data
-                </button>
-                <label className={`button button--secondary ${styles.importLabel}`}>
-                  Import data
-                  <input
-                    ref={fileInput}
-                    type="file"
-                    accept="application/json,.json"
-                    onChange={importData}
-                  />
-                </label>
-                <button
-                  className="button button--secondary"
-                  type="button"
-                  onClick={() => setConfirmReset(true)}>
-                  Reset everything
-                </button>
-              </div>
-              {confirmReset && (
-                <div className={styles.confirm} role="group" aria-labelledby="reset-confirm-title">
-                  <h3 id="reset-confirm-title">Reset all data in this browser?</h3>
-                  <p>This clears your profile, progress, settings, notes, predictions, and revision schedule.</p>
-                  <button className="button button--danger" type="button" onClick={resetEverything}>
-                    Yes, reset everything
-                  </button>
-                  <button className="button button--secondary" type="button" onClick={() => setConfirmReset(false)}>
-                    Keep my data
-                  </button>
-                </div>
-              )}
-            </section>
-          </>
-        )}
-        {message && (
-          <div className={styles.message} role="status">
-            <ExerciseFeedback kind={message.kind}>{message.text}</ExerciseFeedback>
-          </div>
-        )}
-      </main>
+      <ProfileContent />
     </Layout>
   );
 }
