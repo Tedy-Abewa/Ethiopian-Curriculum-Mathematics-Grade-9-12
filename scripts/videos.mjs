@@ -312,25 +312,48 @@ function extractDocxLinks(filePath) {
   return links;
 }
 
-function appendWatchCardsToNode(nodeId, keys) {
+function placeWatchCardsAtSourcePosition(nodeId, importedVideos) {
   const pagePath = listMdxFiles().find((filePath) => parseFrontmatter(fs.readFileSync(filePath, 'utf8'))?.id === nodeId);
   if (!pagePath) return;
   let source = fs.readFileSync(pagePath, 'utf8');
-  const snippets = [...new Set(keys)].filter((key) => !new RegExp(`<WatchCard\\b[^>]*\\bvideo=["']${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`).test(source)).map((key) => `<WatchCard video="${key}" />`);
-  if (!snippets.length) return;
-  const section = source.match(/^## Videos\s*$/im);
-  if (!section) {
-    source = `${source.trimEnd()}\n\n## Videos\n\n${snippets.join('\n\n')}\n`;
-  } else {
-    const contentStart = section.index + section[0].length;
-    const followingHeading = source.slice(contentStart).search(/^##\s+/m);
-    const insertAt = followingHeading < 0 ? source.length : contentStart + followingHeading;
-    source = `${source.slice(0, insertAt).trimEnd()}\n\n${snippets.join('\n\n')}\n\n${source.slice(insertAt).trimStart()}`;
-  }
-  fs.writeFileSync(pagePath, source, 'utf8');
-  console.log(`Added ${snippets.length} WatchCard snippet(s) to ${path.relative(ROOT, pagePath)}.`);
-}
+  let placed = 0;
+  const uniqueVideos = new Map(importedVideos.map((item) => [item.key, item]));
+  for (const video of uniqueVideos.values()) {
+    const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const keyPattern = escapeRegExp(video.key);
+    const alreadyPlaced = new RegExp(`<WatchCard\\b[^>]*\\bvideo=["']${keyPattern}["']`).test(source);
+    const snippet = `<WatchCard video="${video.key}" layout="compact" />`;
+    const label = String(video.label ?? '').replace(/\s+Video\s*$/i, '').trim();
+    const normalizedLabel = label.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const lines = source.split(/(?<=\n)/);
+    const markerIndex = lines.findIndex((line) => {
+      if (!/Video reference in the source:/i.test(line)) return false;
+      return normalizedLabel && line.toLowerCase().replace(/[^a-z0-9]+/g, ' ').includes(normalizedLabel);
+    });
+    if (alreadyPlaced && markerIndex < 0) continue;
+    if (markerIndex >= 0) {
+      const newline = lines[markerIndex].endsWith('\r\n') ? '\r\n' : lines[markerIndex].endsWith('\n') ? '\n' : '';
+      lines[markerIndex] = `${alreadyPlaced ? '' : snippet}${newline}`;
+      source = lines.join('');
+      placed++;
+      continue;
+    }
 
+    const escapedUrl = escapeRegExp(video.url);
+    const linkParagraph = new RegExp(`(^|\\n\\s*\\n)(\\s*(?:\\[[^\\]]+\\]\\(\\s*${escapedUrl}\\s*\\)|<?${escapedUrl}>?)\\s*)(?=\\n\\s*\\n|$)`, 'i');
+    const match = source.match(linkParagraph);
+    if (match) {
+      source = source.replace(linkParagraph, `${match[1]}${snippet}`);
+      placed++;
+      continue;
+    }
+    console.warn(`Warning: could not find the original MDX position for "${label || video.key}"; added it to the registry only. Place its WatchCard beside the matching heading or paragraph.`);
+  }
+  if (placed) {
+    fs.writeFileSync(pagePath, source, 'utf8');
+    console.log(`Placed ${placed} WatchCard snippet(s) in their matching MDX positions in ${path.relative(ROOT, pagePath)}.`);
+  }
+}
 function importDocx(args) {
   const source = args.find((arg) => !arg.startsWith('--'));
   if (!source) throw new Error('Usage: npm run import:docx -- <file.docx> [--node <id-or-path>]');
@@ -341,7 +364,7 @@ function importDocx(args) {
   const links = extractDocxLinks(filePath);
   const videos = readRegistry();
   let imported = 0;
-  const importedKeys = [];
+  const importedVideos = [];
   for (const link of links) {
     const parsed = parseYouTubeUrl(link.url);
     const label = link.label.replace(/\s+Video\s*$/i, '').trim() || 'YouTube lesson';
@@ -364,12 +387,12 @@ function importDocx(args) {
     };
     if (nodeId && !item.nodes.includes(nodeId)) item.nodes.push(nodeId);
     if (!existing) videos.push(item);
-    importedKeys.push(item.key);
+    importedVideos.push(item);
     imported++;
     console.log(`${existing ? 'Updated' : 'Added'} ${item.key}: ${item.url}`);
   }
   writeRegistry(videos);
-  if (nodeId && importedKeys.length) appendWatchCardsToNode(nodeId, importedKeys);
+  if (nodeId && importedVideos.length) placeWatchCardsAtSourcePosition(nodeId, importedVideos);
   console.log(`Imported ${imported} YouTube link(s) from ${path.basename(filePath)}.`);
 }
 

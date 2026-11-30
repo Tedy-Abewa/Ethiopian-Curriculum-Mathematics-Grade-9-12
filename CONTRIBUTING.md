@@ -53,11 +53,11 @@ The profile grade is selected by default on the home page. Other grades remain b
 
 There are three ways to add a video:
 
-1. Add a URL as the only thing in an MDX paragraph. A plain URL or `[label](url)` is converted to a `<WatchCard>` at build time. A link inside a sentence stays a link and `npm run check-content` warns about it.
+1. Put a YouTube URL on its own line directly under the heading or paragraph where the video belongs. A plain URL or `[label](url)` becomes a `<WatchCard>` at build time in that same position. A link inside a sentence stays a link and `npm run check-content` warns about it. Imported Word links are placed beside their matching source references; unmatched links stay in the registry for an author to place.
 2. Add a `videos` list to MDX frontmatter. Each item accepts `url`, `label`, `start`, and `end`; it renders in a Videos row after the lesson.
 3. Run `npm run video:add -- <url> --node <node-id-or-path> [--label "Lesson title"] [--start 1:30] [--end 2:10] [--kids true|false|unknown] [--key linear-graphs]`. It updates `src/data/videos.json` and prints a `<WatchCard video="key" />` snippet. The `/videos-admin` development page can copy the command and snippet; it cannot write files itself.
 
-The URL parser accepts `youtu.be`, watch, embed, shorts, live, and playlist URLs. A `t` query or fragment (`?t=90`, `?t=1m30s`, or `#t=90`) becomes the start time. Use explicit `--start`/`--end` values or set clip ranges in the registry for lesson segments.
+The URL parser accepts `youtu.be`, watch, embed, shorts, live, and playlist URLs. A `t` query or fragment (`?t=90`, `?t=1m30s`, or `#t=90`) becomes the start time. Use explicit `--start`/`--end` values or set clip ranges in the registry for lesson segments. `<WatchCard layout="full" />` is the default 16:9 card; use `layout="compact"` for a smaller card between paragraphs. The card stays at its MDX position, and the journey bar's Watch stop scrolls to the first inline card.
 
 Use `npm run video:list` to review the registry, `npm run video:move -- <key> <node>` to move a video's node association, and `npm run video:remove -- <key>` to remove it (the command warns if MDX pages still refer to it). To replace an upload, add the new URL under a new key, then set the old record's `replacedBy` to that key. Cards using the old key resolve to the replacement automatically.
 

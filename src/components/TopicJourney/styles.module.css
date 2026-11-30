@@ -11,6 +11,11 @@
   box-shadow: 0 0.4rem 1rem rgb(35 43 70 / 8%);
 }
 
+.playerOpen {
+  position: static;
+  top: auto;
+}
+
 .steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -1,17 +1,41 @@
 .card {
   width: 100%;
-  max-width: 42rem;
+  max-width: 45rem;
   margin: 1.5rem 0;
-  padding: clamp(1rem, 3vw, 1.5rem);
+  padding: clamp(0.75rem, 2.5vw, 1.25rem);
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: 1.25rem;
   background: var(--ifm-background-surface-color);
   box-shadow: 0 0.75rem 2rem rgb(35 43 70 / 7%);
+  scroll-margin-top: calc(var(--ifm-navbar-height, 60px) + 8rem);
 }
 
 .title {
+  grid-area: title;
   margin: 0 0 1rem;
   font-size: 1.15rem;
+}
+
+.media {
+  grid-area: media;
+  min-width: 0;
+}
+
+.details {
+  grid-area: details;
+  min-width: 0;
+}
+
+.compact {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  grid-template-areas: 'media title' 'media details';
+  align-items: start;
+  gap: 0 1.25rem;
+}
+
+.compact .title {
+  margin-bottom: 0.5rem;
 }
 
 .thumbnailButton,
@@ -27,7 +51,6 @@
 }
 
 .thumbnailButton {
-  min-height: 270px;
   padding: 0;
   cursor: pointer;
   aspect-ratio: 16 / 9;
@@ -37,7 +60,6 @@
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 270px;
   object-fit: cover;
 }
 
@@ -63,7 +85,6 @@
 }
 
 .player {
-  min-height: 270px;
   aspect-ratio: 16 / 9;
 }
 
@@ -71,17 +92,17 @@
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 270px;
+  aspect-ratio: 16 / 9;
   border: 0;
 }
 
 .thumbnailFallback {
   display: grid;
-  min-height: 270px;
   padding: 1rem;
   place-items: center;
   color: var(--ifm-font-color-base);
   text-align: center;
+  aspect-ratio: 16 / 9;
 }
 
 .unavailable {
@@ -159,4 +180,12 @@
 
 .engagement button {
   min-height: 44px;
+}
+
+@media (max-width: 600px) {
+  .compact {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'media' 'details';
+    gap: 0;
+  }
 }

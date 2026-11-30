@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState, type ReactElement} from 'react';
+import {useEffect, useRef, useState, type MouseEvent, type ReactElement} from 'react';
 import {useLearningTools} from '@site/src/context/LearningToolsContext';
 import {useProgress} from '@site/src/context/ProgressContext';
 import {useProfile} from '@site/src/context/ProfileContext';
@@ -35,6 +35,8 @@ export default function TopicJourney({
   const {profile} = useProfile();
   const {ready: toolsReady, recordTopicStudied} = useLearningTools();
   const [activeStep, setActiveStep] = useState<JourneyStep>('read');
+  const [inlineVideoCount, setInlineVideoCount] = useState(0);
+  const [playerOpen, setPlayerOpen] = useState(false);
   const observedSections = useRef(new Set<string>());
   const topicProgress = progress.topics[topicId];
   const topicVideoIds = videosForNodes([topicId])
@@ -47,6 +49,19 @@ export default function TopicJourney({
     : topicVideoIds.some((videoId) => profile.videoWatchStates[videoId] === 'partly')
       ? 'partly'
       : 'not started';
+
+  useEffect(() => {
+    const updateCount = () => setInlineVideoCount(document.querySelectorAll('[data-inline-watch-card="true"]').length);
+    updateCount();
+    const mutationObserver = new MutationObserver(updateCount);
+    mutationObserver.observe(document.body, {childList: true, subtree: true});
+    const playerOpened = () => setPlayerOpen(true);
+    window.addEventListener('study-space:youtube-player-open', playerOpened);
+    return () => {
+      mutationObserver.disconnect();
+      window.removeEventListener('study-space:youtube-player-open', playerOpened);
+    };
+  }, []);
 
   useEffect(() => {
     if (!ready || !toolsReady) {
@@ -67,8 +82,9 @@ export default function TopicJourney({
             return;
           }
 
-          const sectionId = (entry.target as HTMLElement).id;
-          if (sectionId === 'study-notes' || sectionId === 'videos') {
+          const target = entry.target as HTMLElement;
+          const sectionId = target.id;
+          if (sectionId === 'study-notes' || target.matches('[data-inline-watch-card="true"]') || sectionId === 'videos') {
             const milestone = sectionId === 'study-notes' ? 'read' : 'watch';
             setActiveStep(milestone);
             if (
@@ -90,10 +106,17 @@ export default function TopicJourney({
     );
 
     for (const step of steps) {
-      const heading = document.getElementById(step.anchor);
-      if (heading) {
-        observer.observe(heading);
+      if (step.key === 'watch') {
+        const cards = document.querySelectorAll<HTMLElement>('[data-inline-watch-card="true"]');
+        if (cards.length) cards.forEach((card) => observer.observe(card));
+        else {
+          const fallback = document.getElementById(step.anchor);
+          if (fallback) observer.observe(fallback);
+        }
+        continue;
       }
+      const heading = document.getElementById(step.anchor);
+      if (heading) observer.observe(heading);
     }
 
     return () => observer.disconnect();
@@ -104,6 +127,7 @@ export default function TopicJourney({
     recordTopicOpened,
     recordJourneyMilestone,
     recordTopicStudied,
+    inlineVideoCount,
   ]);
 
   useEffect(() => {
@@ -147,7 +171,7 @@ export default function TopicJourney({
   };
 
   return (
-    <nav className={styles.journey} aria-label="Topic journey">
+    <nav className={`${styles.journey} ${playerOpen ? styles.playerOpen : ''}`} aria-label="Topic journey">
       <ol className={styles.steps}>
         {steps.map((step) => (
           <li key={step.key}>
@@ -155,7 +179,15 @@ export default function TopicJourney({
               className={styles.step}
               data-complete={completed[step.key]}
               href={`#${step.anchor}`}
-              aria-current={activeStep === step.key ? 'step' : undefined}>
+              aria-current={activeStep === step.key ? 'step' : undefined}
+              aria-label={step.key === 'watch' ? `Watch: ${inlineVideoCount} inline video${inlineVideoCount === 1 ? '' : 's'}, ${videoStatus}` : undefined}
+              onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+                if (step.key !== 'watch') return;
+                const target = document.querySelector<HTMLElement>('[data-inline-watch-card="true"]') ?? document.getElementById(step.anchor);
+                if (!target) return;
+                event.preventDefault();
+                target.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+              }}>
               <span className={styles.marker} aria-hidden="true">
                 {step.key === 'watch' && videoStatus === 'partly'
                   ? '◐'
@@ -166,7 +198,7 @@ export default function TopicJourney({
                       : ''}
               </span>
               <span>
-                {step.label}
+                {step.label}{step.key === 'watch' && inlineVideoCount > 0 && ` (${inlineVideoCount})`}
                 {step.key === 'watch' && `: ${videoStatus}`}
               </span>
             </a>
@@ -174,7 +206,7 @@ export default function TopicJourney({
         ))}
       </ol>
       <p className={styles.note}>
-        Video status is measured in this browser using the YouTube player. No section is locked.
+        {inlineVideoCount} inline video{inlineVideoCount === 1 ? '' : 's'} on this page. Video status is measured only for videos confirmed not Made for Kids; no section is locked.
       </p>
     </nav>
   );

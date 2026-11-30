@@ -25,7 +25,7 @@
     "video:remove": "node scripts/videos.mjs remove",
     "video:check": "node scripts/videos.mjs check",
     "import:docx": "node scripts/videos.mjs import-docx",
-    "test:videos": "node --test tests/parseYouTubeUrl.test.mjs",
+    "test:videos": "node --test tests/parseYouTubeUrl.test.mjs tests/video-player-coordinator.test.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

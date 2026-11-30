@@ -9,6 +9,8 @@ import {
   readGrades,
   readCurriculum,
 } from './content-utils.mjs';
+import {parseVideoFrontmatter} from './video-index.mjs';
+import {parseYouTubeUrl} from '../src/data/parseYouTubeUrl.mjs';
 
 const errors = [];
 const warnings = [];
@@ -280,6 +282,34 @@ for (const filePath of docs) {
   const source = fs.readFileSync(filePath, 'utf8');
   for (const match of source.matchAll(/<(?:WatchCard|PredictThenWatch)\b[^>]*\bvideo=["']([^"']+)["']/g)) {
     if (!videoKeys.has(match[1])) errors.push(`${path.relative(DOCS_DIR, filePath).replaceAll('\\', '/')}: unknown video registry key "${match[1]}".`);
+  }
+}
+
+function normalizeHeadingText(value) {
+  return value.replace(/\{#.*?\}/g, '').replace(/[`*_~]/g, '').replace(/[^a-z0-9]+/gi, ' ').trim().toLowerCase();
+}
+for (const {relativePath} of parsedDocs) {
+  const filePath = path.join(DOCS_DIR, relativePath);
+  const source = fs.readFileSync(filePath, 'utf8');
+  const {videos: frontmatterVideos, body = ''} = parseVideoFrontmatter(source);
+  if (frontmatterVideos.length === 0) continue;
+  const headings = [...body.matchAll(/^#{1,6}\s+(.+?)\s*$/gm)].map(([, title]) => ({raw: title, normalized: normalizeHeadingText(title)}));
+  for (const video of frontmatterVideos) {
+    if (!video.label || !video.url) continue;
+    const label = normalizeHeadingText(video.label);
+    const heading = headings.find((item) => item.normalized && (label.includes(item.normalized) || item.normalized.includes(label)));
+    if (!heading) continue;
+    const parsed = parseYouTubeUrl(video.url);
+    const inlineMatch = [...body.matchAll(/<(?:WatchCard|PredictThenWatch)\b([^>]*)\/?\s*>/g)].some(([, attributes]) => {
+      const keyed = attributes.match(/\bvideo=["']([^"']+)["']/)?.[1];
+      const directId = attributes.match(/\bid=["']([^"']+)["']/)?.[1];
+      const directUrl = attributes.match(/\burl=["']([^"']+)["']/)?.[1];
+      const registryMatch = keyed && videoRegistry.find((entry) => entry.key === keyed);
+      const directParsed = directUrl ? parseYouTubeUrl(directUrl) : {};
+      return (parsed.videoId && (directId === parsed.videoId || registryMatch?.videoId === parsed.videoId || directParsed.videoId === parsed.videoId)) || (parsed.playlistId && (registryMatch?.playlistId === parsed.playlistId || directParsed.playlistId === parsed.playlistId));
+    });
+    const rawLinkInline = (parsed.videoId && body.includes(parsed.videoId)) || (parsed.playlistId && body.includes(parsed.playlistId));
+    if (!inlineMatch && !rawLinkInline) warnings.push(`${relativePath}: frontmatter video "${video.label}" mentions heading "${heading.raw}"; consider placing its WatchCard directly under that heading.`);
   }
 }
 
