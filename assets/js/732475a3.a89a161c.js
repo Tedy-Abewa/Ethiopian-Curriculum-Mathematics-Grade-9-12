@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmy_website=self.webpackChunkmy_website||[]).push([["740"],{7831(e){e.exports=JSON.parse('{"name":"study-space-subject-routes","id":"default"}')}}]);
