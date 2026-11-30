@@ -3,12 +3,11 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import {useMemo, useState, type CSSProperties, type ReactElement} from 'react';
 import TopicCard from '@site/src/components/TopicCard';
-import WatchCard from '@site/src/components/WatchCard';
+import VideosInCurriculum from '@site/src/components/VideosInCurriculum';
 import {useProgress} from '@site/src/context/ProgressContext';
 import {SUBJECTS} from '@site/src/data/subjects';
 import {getSubjectMetrics} from '@site/src/data/subjectStats';
 import {TOPICS} from '@site/src/data/topics';
-import {VIDEO_LIBRARY} from '@site/src/constants/videos';
 import styles from './subject.module.css';
 
 type Props = {
@@ -75,9 +74,6 @@ export default function SubjectLandingPage({
     ) ?? subjectTopics.find((topic) => progress.topics[topic.id]?.status !== 'mastered');
   const subjectWeakSpots = progress.weakSpots.filter((spot) =>
     subjectTopics.some((topic) => topic.id === spot.topicId),
-  );
-  const videos = Object.values(VIDEO_LIBRARY).filter((video) =>
-    subjectTopics.some((topic) => topic.id === video.topicId),
   );
   const groups = new Map<string, typeof visibleTopics>();
   const orderedUnits = subject.units ?? [];
@@ -194,18 +190,7 @@ export default function SubjectLandingPage({
           )}
         </section>
 
-        <section className={styles.videoSection} aria-labelledby="subject-videos-title">
-          <h2 id="subject-videos-title">Videos in {subject.name}</h2>
-          {videos.length === 0 ? (
-            <p>No videos have been added to this subject yet.</p>
-          ) : (
-            <div className={styles.videoGrid}>
-              {videos.map((video) => (
-                <WatchCard key={video.id} {...video} />
-              ))}
-            </div>
-          )}
-        </section>
+        <VideosInCurriculum nodes={subjectTopics} title={`Videos in ${subject.name}`} />
       </main>
     </Layout>
   );

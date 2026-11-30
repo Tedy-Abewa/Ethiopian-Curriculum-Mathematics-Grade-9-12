@@ -1,0 +1,1 @@
+.section{margin-block:2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}.grid>*{min-width:0;margin:0}

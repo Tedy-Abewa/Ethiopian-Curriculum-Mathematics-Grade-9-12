@@ -5,22 +5,23 @@ import {
   getPredictionStorageId,
   useLearningTools,
 } from '@site/src/context/LearningToolsContext';
-import type {VideoDefinition} from '@site/src/constants/videos';
 import styles from './styles.module.css';
 
-type PredictThenWatchProps = VideoDefinition & {
+type PredictThenWatchProps = {
+  video: string;
+  topicId: string;
+  start?: string;
+  end?: string;
   predictionId: string;
   prompt: string;
   suggestedAnswer: string;
 };
 
 export default function PredictThenWatch({
-  id,
-  label,
+  video,
   topicId,
   start,
   end,
-  madeForKids,
   predictionId,
   prompt,
   suggestedAnswer,
@@ -107,12 +108,10 @@ export default function PredictThenWatch({
         the prediction is optional.
       </p>
       <WatchCard
-        id={id}
-        label={label}
+        video={video}
         topicId={topicId}
         start={start}
         end={end}
-        madeForKids={madeForKids}
       />
     </section>
   );

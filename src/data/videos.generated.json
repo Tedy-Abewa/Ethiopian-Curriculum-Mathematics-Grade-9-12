@@ -1,0 +1,220 @@
+[
+  {
+    "key": "linear-equations",
+    "videoId": "PLACEHOLDER_LINEAR_EQUATIONS_VIDEO_ID",
+    "url": "",
+    "label": "Solving a linear equation step by step",
+    "channel": "Study Space",
+    "start": "0:00",
+    "end": "8:00",
+    "clips": [
+      {
+        "label": "Refresher: keeping both sides balanced",
+        "start": "0:00",
+        "end": "2:00"
+      },
+      {
+        "label": "Refresher: undoing equation operations",
+        "start": "2:00",
+        "end": "5:00"
+      }
+    ],
+    "nodes": [
+      "mathematics-linear-equations"
+    ],
+    "madeForKids": "unknown",
+    "status": "unchecked",
+    "lastChecked": null,
+    "addedDate": "2026-11-30"
+  },
+  {
+    "key": "fractions",
+    "videoId": "PLACEHOLDER_FRACTIONS_VIDEO_ID",
+    "url": "",
+    "label": "Equivalent fractions and simplifying",
+    "channel": "Study Space",
+    "clips": [
+      {
+        "label": "Refresher: equivalent fractions",
+        "start": "0:00",
+        "end": "2:30"
+      },
+      {
+        "label": "Refresher: finding a common denominator",
+        "start": "2:30",
+        "end": "5:00"
+      }
+    ],
+    "nodes": [
+      "mathematics-equivalent-fractions"
+    ],
+    "madeForKids": "unknown",
+    "status": "unchecked",
+    "lastChecked": null,
+    "addedDate": "2026-11-30"
+  },
+  {
+    "key": "speed-distance",
+    "videoId": "PLACEHOLDER_SPEED_DISTANCE_VIDEO_ID",
+    "url": "",
+    "label": "Finding speed from distance and time",
+    "channel": "Study Space",
+    "clips": [
+      {
+        "label": "Refresher: using the speed formula",
+        "start": "0:00",
+        "end": "2:30"
+      },
+      {
+        "label": "Refresher: changing units and rearranging the formula",
+        "start": "2:30",
+        "end": "5:00"
+      }
+    ],
+    "nodes": [
+      "physics-speed-distance-time"
+    ],
+    "madeForKids": "unknown",
+    "status": "unchecked",
+    "lastChecked": null,
+    "addedDate": "2026-11-30"
+  },
+  {
+    "key": "speed-conversions",
+    "videoId": "PLACEHOLDER_SPEED_CONVERSIONS_VIDEO_ID",
+    "url": "",
+    "label": "Converting speed units",
+    "channel": "Study Space",
+    "clips": [],
+    "nodes": [
+      "physics-speed-units-grade-12"
+    ],
+    "madeForKids": "unknown",
+    "status": "unchecked",
+    "lastChecked": null,
+    "addedDate": "2026-11-30"
+  },
+  {
+    "key": "relations-pattern-cartesian-plane",
+    "videoId": "PgLjU-En-vE",
+    "url": "https://youtu.be/PgLjU-En-vE?list=PLOC1S3vMrcNU",
+    "label": "Relations, Pattern, Cartesian Plane",
+    "channel": "Study Space",
+    "clips": [],
+    "nodes": [
+      "grade-10-mathematics-unit-1-study-guide"
+    ],
+    "madeForKids": "unknown",
+    "status": "ok",
+    "lastChecked": "2026-11-30",
+    "addedDate": "2026-11-30",
+    "playlistId": "PLOC1S3vMrcNU"
+  },
+  {
+    "key": "domain-and-range-testing-whether-a-pair-belongs-to-a-relation-graphs-of-relations-given-by-inequality",
+    "videoId": "jpTaZjGkBXQ",
+    "url": "https://youtu.be/jpTaZjGkBXQ?list=PLOC1S3vMrcNU",
+    "label": "Domain and Range, Testing whether a pair belongs to a relation, Graphs of relations given by inequality",
+    "channel": "Study Space",
+    "clips": [],
+    "nodes": [
+      "grade-10-mathematics-unit-1-study-guide"
+    ],
+    "madeForKids": "unknown",
+    "status": "ok",
+    "lastChecked": "2026-11-30",
+    "addedDate": "2026-11-30",
+    "playlistId": "PLOC1S3vMrcNU"
+  },
+  {
+    "key": "practice-questions-1-1-relations",
+    "videoId": "tzgVvWje7aw",
+    "url": "https://youtu.be/tzgVvWje7aw?list=PLOC1S3vMrcNU",
+    "label": "Practice Questions: 1.1 Relations",
+    "channel": "Study Space",
+    "clips": [],
+    "nodes": [
+      "grade-10-mathematics-unit-1-study-guide"
+    ],
+    "madeForKids": "unknown",
+    "status": "ok",
+    "lastChecked": "2026-11-30",
+    "addedDate": "2026-11-30",
+    "playlistId": "PLOC1S3vMrcNU"
+  },
+  {
+    "key": "functions-the-basics-and-practice-questions-1-2-functions-the-basics",
+    "videoId": "Q0FP_KqbpC8",
+    "url": "https://youtu.be/Q0FP_KqbpC8",
+    "label": "Functions: the basics and Practice questions: 1.2 Functions: the basics",
+    "channel": "Study Space",
+    "clips": [],
+    "nodes": [
+      "grade-10-mathematics-unit-1-study-guide"
+    ],
+    "madeForKids": "unknown",
+    "status": "ok",
+    "lastChecked": "2026-11-30",
+    "addedDate": "2026-11-30"
+  },
+  {
+    "key": "combining-functions-and-practice-questions-1-2-1-combining-functions",
+    "videoId": "as-4p7FVw2c",
+    "url": "https://youtu.be/as-4p7FVw2c",
+    "label": "Combining functions and Practice questions: 1.2.1 Combining functions",
+    "channel": "Study Space",
+    "clips": [],
+    "nodes": [
+      "grade-10-mathematics-unit-1-study-guide"
+    ],
+    "madeForKids": "unknown",
+    "status": "ok",
+    "lastChecked": "2026-11-30",
+    "addedDate": "2026-11-30"
+  },
+  {
+    "key": "types-of-functions-and-practice-questions-1-2-2-types-of-functions",
+    "videoId": "WZzHGcPBuJI",
+    "url": "https://youtu.be/WZzHGcPBuJI",
+    "label": "Types of functions and Practice questions: 1.2.2 Types of functions",
+    "channel": "Study Space",
+    "clips": [],
+    "nodes": [
+      "grade-10-mathematics-unit-1-study-guide"
+    ],
+    "madeForKids": "unknown",
+    "status": "ok",
+    "lastChecked": "2026-11-30",
+    "addedDate": "2026-11-30"
+  },
+  {
+    "key": "graphs-of-linear-functions",
+    "videoId": "d8T6FvitvZY",
+    "url": "https://youtu.be/d8T6FvitvZY",
+    "label": "Graphs of Linear functions",
+    "channel": "Study Space",
+    "clips": [],
+    "nodes": [
+      "grade-10-mathematics-unit-1-study-guide"
+    ],
+    "madeForKids": "unknown",
+    "status": "ok",
+    "lastChecked": "2026-11-30",
+    "addedDate": "2026-11-30"
+  },
+  {
+    "key": "graphs-of-quadratic-function",
+    "videoId": "EaHpi_y5KW0",
+    "url": "https://youtu.be/EaHpi_y5KW0",
+    "label": "Graphs of Quadratic Function",
+    "channel": "Study Space",
+    "clips": [],
+    "nodes": [
+      "grade-10-mathematics-unit-1-study-guide"
+    ],
+    "madeForKids": "unknown",
+    "status": "ok",
+    "lastChecked": "2026-11-30",
+    "addedDate": "2026-11-30"
+  }
+]

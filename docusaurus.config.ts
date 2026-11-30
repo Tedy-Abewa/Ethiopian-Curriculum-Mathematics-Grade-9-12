@@ -2,6 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type {Config} from '@docusaurus/types';
 import {themes as prismThemes} from 'prism-react-renderer';
+import {NUMBER_DISPLAY_FORMAT} from './src/data/curriculum';
+const numberHeadingsPlugin = require('./plugins/number-headings');
+const youtubeVideoLinksPlugin = require('./plugins/youtube-video-links');
+const videosAdminPlugin = require('./plugins/videos-admin');
 
 function getUnpublishedDocExcludes(): string[] {
   if (process.env.NODE_ENV !== 'production') {
@@ -70,7 +74,10 @@ const config: Config = {
         blog: false,
         docs: {
           sidebarPath: './sidebars.ts',
+          routeBasePath: '/',
           exclude: getUnpublishedDocExcludes(),
+          remarkPlugins: [youtubeVideoLinksPlugin],
+          rehypePlugins: [[numberHeadingsPlugin, {numberDisplayFormat: NUMBER_DISPLAY_FORMAT}]],
           editUrl: 'https://github.com/Tedy-Abewa/Ethiopian-Curriculum-Mathematics-Grade-9-12/tree/main/',
         },
         theme: {
@@ -80,7 +87,7 @@ const config: Config = {
     ],
   ],
 
-  plugins: [require.resolve('./plugins/subject-routes')],
+  plugins: [require.resolve('./plugins/subject-routes'), videosAdminPlugin],
 
   themes: [
     [
@@ -110,9 +117,18 @@ const config: Config = {
         },
         items: [
           {
+            type: 'custom-grade-switcher',
+            position: 'left',
+          },
+          {
             to: '/subjects',
             position: 'left',
             label: 'Subjects',
+          },
+          {
+            to: '/videos',
+            position: 'left',
+            label: 'Videos',
           },
           {
             to: '/settings',
@@ -138,7 +154,7 @@ const config: Config = {
             items: [
               {
                 label: 'Mathematics',
-                to: '/docs/mathematics/linear-equations',
+                to: '/grade-9/mathematics',
               },
             ],
           },

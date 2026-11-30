@@ -54,7 +54,7 @@ Import the repository into Vercel and use the included `vercel.json`. It install
 
 ## Content and video setup
 
-Replace the clearly marked `PLACEHOLDER_...` IDs in `src/constants/videos.ts` with actual 11-character YouTube video IDs. WatchCard handles invalid IDs, displays a thumbnail/link fallback, and loads the privacy-enhanced player only after a click. Review the `madeForKids` flag for each video before publishing.
+Add and manage YouTube links in `src/data/videos.json` with `npm run video:add -- <url> --node <node-id>`. The `/videos` page lists curriculum links, and `/videos-admin` is available during development to copy commands and snippets. WatchCard loads the official privacy-enhanced player only after a click. Unknown Made for Kids status disables watch tracking.
 
 Release 1.1 adds per-topic personal notes, optional predict-then-watch prompts, targeted rescue clips after incorrect answers, a daily topic goal, and local spaced revision after 1, 3, 7, and 14 days. Students can watch without answering a prediction, and video activity never affects goals or revision.
 

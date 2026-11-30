@@ -1,0 +1,1 @@
+.card{display:flex;gap:.9rem;padding:1rem;border:1px solid var(--ifm-color-emphasis-300);border-left:4px solid var(--ifm-color-primary);border-radius:.65rem;margin:1.25rem 0;background:var(--ifm-background-surface-color)}.card>span{font-size:1.5rem;color:var(--ifm-color-primary)}.card p{margin:.2rem 0 .4rem}.missing{color:var(--ifm-color-emphasis-700);font-size:.9rem}

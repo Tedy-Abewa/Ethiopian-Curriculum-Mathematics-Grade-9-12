@@ -1,10 +1,6 @@
-export const PROFILE_LEVELS = [
-  'Grade 9',
-  'Grade 10',
-  'Grade 11',
-  'Grade 12',
-  'Other',
-] as const;
+import {GRADES} from '@site/src/data/grades';
+
+export const PROFILE_LEVELS = [...GRADES.map((grade) => grade.name), 'Other'] as const;
 
 export const PROFILE_AVATARS = ['📚', '🌱', '🧠', '🚀', '🌟', '🎯'] as const;
 

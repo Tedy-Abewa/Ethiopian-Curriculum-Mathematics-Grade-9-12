@@ -16,9 +16,13 @@ function slugify(name) {
     .replace(/^-|-$/g, '');
 }
 
-const name = process.argv.slice(2).join(' ').trim();
+const argumentsList = process.argv.slice(2);
+const gradesSource = fs.readFileSync(path.join(ROOT, 'src', 'data', 'grades.ts'), 'utf8');
+const gradeIds = [...gradesSource.matchAll(/id:\s*'([^']+)'/g)].map(([, id]) => id);
+const gradeId = gradeIds.includes(argumentsList[0]) ? argumentsList.shift() : gradeIds[0];
+const name = argumentsList.join(' ').trim();
 if (!name) {
-  throw new Error('Usage: npm run new:subject -- "Subject name"');
+  throw new Error('Usage: npm run new:subject -- <grade-id> "Subject name"');
 }
 const id = slugify(name);
 requireSafeSubjectId(id);
@@ -57,10 +61,24 @@ fs.writeFileSync(
   `${source.slice(0, insertionPoint)}${entry}${source.slice(insertionPoint)}`,
 );
 
-const docsDirectory = path.join(ROOT, 'docs', id);
+if (gradeId) {
+  const curriculumPath = path.join(ROOT, 'src', 'data', 'curriculum.ts');
+  let curriculumSource = fs.readFileSync(curriculumPath, 'utf8');
+  const blockPattern = new RegExp(`(['"]${gradeId}['"]\\s*:\\s*\\[)([\\s\\S]*?)(\\])`);
+  const match = curriculumSource.match(blockPattern);
+  if (!match) {
+    fs.writeFileSync(SUBJECTS_FILE, source);
+    throw new Error(`Unknown grade "${gradeId}" in src/data/curriculum.ts.`);
+  }
+  curriculumSource = curriculumSource.replace(blockPattern, `${match[1]}${match[2]}    {subjectId: '${id}'},\n  ${match[3]}`);
+  fs.writeFileSync(curriculumPath, curriculumSource);
+}
+
+const docsDirectory = path.join(ROOT, 'docs', ...(gradeId ? [gradeId] : []), id);
 fs.mkdirSync(docsDirectory, {recursive: true});
 fs.writeFileSync(
   path.join(docsDirectory, '_category_.json'),
   `${JSON.stringify({label: name, position: nextOrder}, null, 2)}\n`,
 );
-console.log(`Created subject "${name}" (${id}) and docs/${id}/.`);
+console.log(`Created subject "${name}" (${id}) and docs/${path.relative(path.join(ROOT, 'docs'), docsDirectory).replaceAll('\\', '/')}/.`);
+await import('./generate-content-data.mjs');

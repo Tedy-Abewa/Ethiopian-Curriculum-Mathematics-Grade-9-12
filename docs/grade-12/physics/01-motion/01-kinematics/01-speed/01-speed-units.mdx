@@ -1,0 +1,55 @@
+---
+title: Speed units and conversions
+id: physics-speed-units-grade-12
+slug: /grade-12/physics/1-1-1-1-speed-units
+grade: grade-12
+subject: physics
+chapter: Motion
+unit: Mechanics
+status: published
+estimatedMinutes: 8
+summary: Convert between metres per second and kilometres per hour and explain what speed units mean.
+---
+
+
+export const quizQuestions = [
+  {id: 'speed-q1', prompt: 'Convert 5 m/s to km/h.', correctOptionId: 'q1-b', hint: 'Multiply by 3.6.', explanation: '5 × 3.6 = 18 km/h.', options: [{id: 'q1-a', text: '1.39 km/h'}, {id: 'q1-b', text: '18 km/h'}]},
+  {id: 'speed-q2', prompt: 'Convert 36 km/h to m/s.', correctOptionId: 'q2-a', hint: 'Divide by 3.6.', explanation: '36 ÷ 3.6 = 10 m/s.', options: [{id: 'q2-a', text: '10 m/s'}, {id: 'q2-b', text: '129.6 m/s'}]},
+  {id: 'speed-q3', prompt: 'Which unit measures distance travelled each second?', correctOptionId: 'q3-b', hint: 'Look for a distance unit over a time unit.', explanation: 'Metres per second means metres travelled each second.', options: [{id: 'q3-a', text: 'm·s'}, {id: 'q3-b', text: 'm/s'}]},
+  {id: 'speed-q4', prompt: 'A car moves at 20 m/s. What is its speed in km/h?', correctOptionId: 'q4-a', hint: 'Multiply by 3.6.', explanation: '20 × 3.6 = 72 km/h.', options: [{id: 'q4-a', text: '72 km/h'}, {id: 'q4-b', text: '5.6 km/h'}]},
+  {id: 'speed-q5', prompt: 'A runner moves at 7.2 km/h. What is this in m/s?', correctOptionId: 'q5-b', hint: 'Divide by 3.6.', explanation: '7.2 ÷ 3.6 = 2 m/s.', options: [{id: 'q5-a', text: '25.92 m/s'}, {id: 'q5-b', text: '2 m/s'}]},
+  {id: 'speed-q6', prompt: 'What is 1 m/s in km/h?', correctOptionId: 'q6-a', hint: 'Use the conversion factor 3.6.', explanation: '1 m/s equals 3.6 km/h.', options: [{id: 'q6-a', text: '3.6 km/h'}, {id: 'q6-b', text: '0.36 km/h'}]},
+  {id: 'speed-q7', prompt: 'Which operation converts km/h to m/s?', correctOptionId: 'q7-b', hint: 'It is the reverse of multiplying by 3.6.', explanation: 'Divide by 3.6 to convert km/h to m/s.', options: [{id: 'q7-a', text: 'Multiply by 3.6'}, {id: 'q7-b', text: 'Divide by 3.6'}]},
+  {id: 'speed-q8', prompt: 'A bus travels at 54 km/h. What is its speed in m/s?', correctOptionId: 'q8-a', hint: 'Divide by 3.6.', explanation: '54 ÷ 3.6 = 15 m/s.', options: [{id: 'q8-a', text: '15 m/s'}, {id: 'q8-b', text: '194.4 m/s'}]},
+  {id: 'speed-q9', prompt: 'Which is the greater speed?', correctOptionId: 'q9-b', hint: 'Convert both to the same unit.', explanation: '12 m/s equals 43.2 km/h, which is greater than 40 km/h.', options: [{id: 'q9-a', text: '40 km/h'}, {id: 'q9-b', text: '12 m/s'}]},
+  {id: 'speed-q10', prompt: 'A walking speed is 1.5 m/s. What is this in km/h?', correctOptionId: 'q10-a', hint: 'Multiply by 3.6.', explanation: '1.5 × 3.6 = 5.4 km/h.', options: [{id: 'q10-a', text: '5.4 km/h'}, {id: 'q10-b', text: '0.42 km/h'}]},
+];
+
+# Speed units and conversions
+
+<Section
+  keyPoints={['Speed is distance divided by time.', '1 m/s is equal to 3.6 km/h.']}
+  tryHref="#practice"
+  tryLabel="Try a conversion">
+
+Speed can be measured in metres per second (m/s) or kilometres per hour (km/h). To convert m/s to km/h, multiply by 3.6. To convert km/h to m/s, divide by 3.6.
+
+</Section>
+
+<WatchCard video="speed-conversions" topicId="physics-speed-units-grade-12" />
+
+## Practice
+
+<MCQ
+  id="grade-12-speed-units"
+  topicId="physics-speed-units-grade-12"
+  question="A cyclist travels at 5 m/s. What is this speed in km/h?"
+  hint="Multiply the speed in m/s by 3.6."
+  options={[
+    {id: 'a', text: '1.39 km/h', correct: false, explanation: 'Divide by 3.6 when converting km/h to m/s.'},
+    {id: 'b', text: '18 km/h', correct: true, explanation: 'Multiply 5 m/s by 3.6 to get 18 km/h.'},
+    {id: 'c', text: '50 km/h', correct: false, explanation: 'The conversion factor is 3.6.'},
+  ]}
+/>
+
+<MiniQuiz id="speed-unit-practice" topicId="physics-speed-units-grade-12" questions={quizQuestions} />

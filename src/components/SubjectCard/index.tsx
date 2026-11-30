@@ -8,6 +8,8 @@ import styles from './styles.module.css';
 type Props = {
   subject: Subject;
   progress: ProgressData;
+  to?: string;
+  gradeId?: string;
 };
 
 type SubjectStyle = CSSProperties & {
@@ -15,8 +17,8 @@ type SubjectStyle = CSSProperties & {
   '--subject-soft': string;
 };
 
-export default function SubjectCard({subject, progress}: Props): ReactElement {
-  const metrics = getSubjectMetrics(subject.id, progress);
+export default function SubjectCard({subject, progress, to, gradeId}: Props): ReactElement {
+  const metrics = getSubjectMetrics(subject.id, progress, gradeId);
   const style: SubjectStyle = {
     '--subject-accent': subject.accentColor,
     '--subject-soft': subject.softBackgroundColor,
@@ -54,7 +56,7 @@ export default function SubjectCard({subject, progress}: Props): ReactElement {
         {metrics.topicCount} {metrics.topicCount === 1 ? 'topic' : 'topics'} ·{' '}
         {hours} estimated hours
       </p>
-      <Link className="button button--secondary" to={`/subjects/${subject.id}`}>
+      <Link className="button button--secondary" to={to ?? `/subjects/${subject.id}`}>
         Explore {subject.name}
       </Link>
     </article>

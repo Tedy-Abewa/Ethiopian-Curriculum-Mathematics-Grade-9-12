@@ -5,7 +5,7 @@ import {SUBJECTS} from '@site/src/data/subjects';
 import type {Topic} from '@site/src/data/topics';
 import type {TopicProgress} from '@site/src/context/ProgressContext';
 import {useProfile} from '@site/src/context/ProfileContext';
-import {VIDEO_LIBRARY} from '@site/src/constants/videos';
+import {videosForNodes} from '@site/src/data/videoRegistry';
 import styles from './styles.module.css';
 
 type TopicCardProps = {
@@ -25,18 +25,14 @@ function getProgressPercent(
   topicId: string,
 ): number {
   if (!progress) {
-    const topicVideos = Object.values(VIDEO_LIBRARY).filter(
-      (video) => video.topicId === topicId,
-    );
-    return topicVideos.some((video) => videoStates[video.id]) ? 25 : 0;
+    const topicVideos = videosForNodes([topicId]).filter((video) => video.madeForKids === 'false');
+    return topicVideos.some((video) => videoStates[video.videoId]) ? 25 : 0;
   }
 
-  const topicVideos = Object.values(VIDEO_LIBRARY).filter(
-    (video) => video.topicId === topicId,
-  );
+  const topicVideos = videosForNodes([topicId]).filter((video) => video.madeForKids === 'false');
   const completedMarkers = [
     progress.notesViewed,
-    topicVideos.some((video) => videoStates[video.id]),
+    topicVideos.some((video) => videoStates[video.videoId]),
     progress.practiceAttempted,
     progress.status === 'mastered',
   ].filter(Boolean).length;

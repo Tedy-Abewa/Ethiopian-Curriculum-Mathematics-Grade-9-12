@@ -13,15 +13,20 @@ import OnboardingCard from '@site/src/components/OnboardingCard';
 import SubjectCard from '@site/src/components/SubjectCard';
 import {SUBJECTS} from '@site/src/data/subjects';
 import {TOPICS} from '@site/src/data/topics';
+import GradeSwitcher from '@site/src/components/GradeSwitcher';
+import {getGradeSubjects, gradeIdFromProfile} from '@site/src/data/curriculumHelpers';
+import {GRADES} from '@site/src/data/grades';
 import styles from './index.module.css';
 
 export default function Home() {
   const {progress, ready} = useProgress();
   const {profile} = useProfile();
   const {settings} = useSiteSettings();
+  const gradeId = gradeIdFromProfile(profile.level);
+  const gradeName = GRADES.find((grade) => grade.id === gradeId)?.name ?? 'Grade';
   const [search, setSearch] = useState('');
   const [subjectFilter, setSubjectFilter] = useState('all');
-  const subjectsByPreference = [...SUBJECTS].sort((left, right) => {
+  const subjectsByPreference = [...getGradeSubjects(gradeId)].sort((left, right) => {
     const leftFavourite = profile.favouriteSubjectIds.includes(left.id);
     const rightFavourite = profile.favouriteSubjectIds.includes(right.id);
     return Number(rightFavourite) - Number(leftFavourite) || left.order - right.order;
@@ -31,14 +36,15 @@ export default function Home() {
     return TOPICS.filter((topic) => {
       const subject = SUBJECTS.find((item) => item.id === topic.subject);
       return (
+        topic.grade === gradeId &&
         (subjectFilter === 'all' || topic.subject === subjectFilter) &&
         (!query ||
-          `${topic.title} ${subject?.name ?? topic.subject} ${topic.summary}`
+          `${topic.title} ${topic.pathLabel} ${gradeName} ${subject?.name ?? topic.subject} ${topic.summary}`
             .toLowerCase()
             .includes(query))
       );
     });
-  }, [search, subjectFilter]);
+  }, [gradeId, gradeName, search, subjectFilter]);
   const continueTopic =
     TOPICS.find((topic) => topic.id === progress.lastActiveTopicId) ??
     TOPICS[0]!;
@@ -57,6 +63,7 @@ export default function Home() {
         <section className={styles.hero}>
           <p className={styles.eyebrow}>A calmer way to learn</p>
           <h1>Understand the steps. Build your confidence.</h1>
+          <div className={styles.gradeControl}><strong>Your grade</strong> <GradeSwitcher /></div>
           <p className={styles.intro}>
             Short mathematics notes, clear examples, and focused practice for
             secondary students. Your learning progress stays in this browser.
@@ -101,6 +108,8 @@ export default function Home() {
                 key={subject.id}
                 subject={subject}
                 progress={progress}
+                gradeId={gradeId}
+                to={`/${gradeId}/${subject.id}`}
               />
             ))}
           </div>
@@ -157,11 +166,10 @@ export default function Home() {
           ) : (
             <div className={styles.topicGrid}>
               {filteredTopics.map((topic) => (
-                <TopicCard
-                  key={topic.id}
-                  topic={topic}
-                  progress={progress.topics[topic.id]}
-                />
+                <div key={topic.id}>
+                  <TopicCard topic={topic} progress={progress.topics[topic.id]} />
+                  <p className={styles.searchPath}>{gradeName} › {SUBJECTS.find((subject) => subject.id === topic.subject)?.name ?? topic.subject} › {topic.pathLabel}</p>
+                </div>
               ))}
             </div>
           )}

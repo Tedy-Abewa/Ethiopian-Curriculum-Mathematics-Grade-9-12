@@ -38,7 +38,7 @@ export type ProfileData = {
 };
 
 export type ProfileResult =
-  | {ok: true}
+  | {ok: true; message: string}
   | {ok: false; message: string};
 
 type ProfileContextValue = {
@@ -199,7 +199,7 @@ export function ProfileProvider({
     profileRef.current = next;
     setProfile(next);
     setStorageError(null);
-    return {ok: true};
+    return {ok: true, message: ''};
   }, []);
 
   const updateProfile = useCallback(
@@ -241,7 +241,7 @@ export function ProfileProvider({
       const current = profileRef.current;
       const previous = current.videoWatchStates[videoId];
       if (previous === 'finished' || previous === status) {
-        return {ok: true} as const;
+        return {ok: true, message: ''} as const;
       }
       return persist({
         ...current,

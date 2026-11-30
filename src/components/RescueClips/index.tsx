@@ -1,6 +1,6 @@
 import type {ReactElement} from 'react';
 import WatchCard from '@site/src/components/WatchCard';
-import {RESCUE_CLIPS_BY_TOPIC} from '@site/src/constants/videos';
+import {clipsForNode} from '@site/src/data/videoRegistry';
 import styles from './styles.module.css';
 
 type RescueClipsProps = {
@@ -10,7 +10,7 @@ type RescueClipsProps = {
 export default function RescueClips({
   topicId,
 }: RescueClipsProps): ReactElement | null {
-  const clips = RESCUE_CLIPS_BY_TOPIC[topicId] ?? [];
+  const clips = clipsForNode(topicId);
   if (clips.length === 0) {
     return null;
   }
@@ -23,12 +23,11 @@ export default function RescueClips({
         {clips.map((clip) => (
           <WatchCard
             key={`${clip.label}-${clip.start}`}
-            id={clip.id}
+            video={clip.video}
             label={clip.label}
-            topicId={clip.topicId}
+            topicId={topicId}
             start={clip.start}
             end={clip.end}
-            madeForKids={clip.madeForKids}
           />
         ))}
       </div>

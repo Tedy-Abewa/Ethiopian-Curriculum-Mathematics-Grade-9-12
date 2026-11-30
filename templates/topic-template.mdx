@@ -1,15 +1,16 @@
 ---
 title: {{titleYaml}}
 id: {{topicId}}
+slug: {{slug}}
+grade: {{grade}}
 subject: {{subjectId}}
+chapter: {{chapterYaml}}
 unit: "{{unit}}"
 status: draft
 estimatedMinutes: {{estimatedMinutes}}
 summary: {{summaryYaml}}
 sidebar_position: 1
 ---
-
-import {VIDEO_LIBRARY} from '@site/src/constants/videos';
 
 export const quizQuestions = [
   {
@@ -140,15 +141,7 @@ Write concise notes, introduce one idea at a time, and explain key terms.
 
 ## Videos
 
-Replace the placeholder ID in `src/constants/videos.ts` before publishing.
-Students may watch without answering a prediction.
-
-<PredictThenWatch
-  {...VIDEO_LIBRARY.{{videoKey}}}
-  predictionId="{{topicId}}-prediction"
-  prompt="What do you predict will happen?"
-  suggestedAnswer="Replace with a concise explanation."
-/>
+Add a video with `npm run video:add -- <url> --node {{topicId}}`, then paste the printed `<WatchCard video="registry-key" />` snippet here.
 
 ## Images
 

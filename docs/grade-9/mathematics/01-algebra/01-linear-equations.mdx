@@ -1,16 +1,17 @@
 ---
 title: Linear equations in one variable
 id: mathematics-linear-equations
-slug: /mathematics/linear-equations
+slug: /grade-9/mathematics/1-1-linear-equations
+grade: grade-9
 subject: mathematics
 unit: Algebra
+chapter: Algebra
 status: published
 estimatedMinutes: 8
 summary: Learn to solve one-step and two-step linear equations by keeping both sides balanced.
 sidebar_position: 1
 ---
 
-import {VIDEO_LIBRARY} from '@site/src/constants/videos';
 
 export const quizQuestions = [
   {
@@ -212,10 +213,11 @@ Check: `3(5) + 4 = 19`.
 
 ## Videos
 
-This video ID is deliberately a placeholder. Replace it in `src/constants/videos.ts` with an 11-character YouTube video ID to enable its thumbnail and player.
+This video ID is deliberately a placeholder. Add it to `src/data/videos.json` with an 11-character YouTube video ID to enable its thumbnail and player.
 
 <PredictThenWatch
-  {...VIDEO_LIBRARY.linearEquations}
+  video="linear-equations"
+  topicId="mathematics-linear-equations"
   predictionId="linear-equation-balance"
   prompt="If you subtract the same number from both sides of an equation, what do you predict happens to the balance?"
   suggestedAnswer="Both sides change by the same amount, so the equation stays balanced."

@@ -71,6 +71,20 @@ export function readSubjects() {
   });
 }
 
+export function readGrades() {
+  const source = fs.readFileSync(path.join(ROOT, 'src', 'data', 'grades.ts'), 'utf8');
+  return [...source.matchAll(/\{id:\s*'([^']+)',\s*name:\s*'([^']+)',\s*shortName:\s*'([^']+)',\s*order:\s*(\d+)/g)].map(([, id, name, shortName, order]) => ({id, name, shortName, order: Number(order)}));
+}
+
+export function readCurriculum() {
+  const source = fs.readFileSync(path.join(ROOT, 'src', 'data', 'curriculum.ts'), 'utf8');
+  const curriculum = {};
+  for (const [, gradeId, block] of source.matchAll(/'([^']+)':\s*\[([\s\S]*?)\]/g)) {
+    curriculum[gradeId] = [...block.matchAll(/subjectId:\s*'([^']+)'/g)].map(([, id]) => id);
+  }
+  return curriculum;
+}
+
 export function requireSafeSubjectId(id) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
     throw new Error(`Invalid subject id "${id}". Use lowercase kebab-case.`);

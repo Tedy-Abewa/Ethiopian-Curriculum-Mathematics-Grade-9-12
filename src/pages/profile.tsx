@@ -26,7 +26,6 @@ import {
   useProgress,
   type ProgressData,
 } from '@site/src/context/ProgressContext';
-import type {LearningToolsData} from '@site/src/context/LearningToolsContext';
 import {
   DEFAULT_SETTINGS,
   isSiteSettings,
@@ -36,6 +35,7 @@ import {PROFILE_AVATARS, PROFILE_AVATAR_COLORS, PROFILE_LEVELS} from '@site/src/
 import {SUBJECTS} from '@site/src/data/subjects';
 import {getSubjectMetrics} from '@site/src/data/subjectStats';
 import {TOPICS} from '@site/src/data/topics';
+import {getGradeSubjects, getRollup, gradeIdFromProfile, nodesForSubject} from '@site/src/data/curriculumHelpers';
 import styles from './profile.module.css';
 
 type DataBackup = {
@@ -206,7 +206,7 @@ function ProfileContent(): ReactElement {
       ];
       for (const apply of operations) {
         const result = apply();
-        if (!result.ok) {
+        if (result.ok === false) {
           setMessage({
             kind: 'caution',
             text: `Import could not finish: ${result.message} Earlier browser stores may already have been updated.`,
@@ -236,9 +236,9 @@ function ProfileContent(): ReactElement {
     ];
     setColorMode('light');
     setConfirmReset(false);
-    const failure = results.find((result) => !result.ok);
+    const failure = results.find((result) => result.ok === false);
     setMessage(
-      failure && !failure.ok
+      failure && failure.ok === false
         ? {
             kind: 'caution',
             text: `Reset could not clear every browser store: ${failure.message}`,
@@ -249,6 +249,9 @@ function ProfileContent(): ReactElement {
 
   const weakSpots = [...progress.weakSpots].reverse();
   const reports = [...profile.reports].reverse();
+  const currentGradeId = gradeIdFromProfile(profile.level);
+  const currentGradeSubjects = getGradeSubjects(currentGradeId);
+  const bookmarkedTopics = (progress.bookmarkedNodeIds ?? []).map((id) => TOPICS.find((topic) => topic.id === id)).filter((topic): topic is NonNullable<typeof topic> => Boolean(topic));
 
   return (
     <main className={styles.main}>
@@ -290,7 +293,7 @@ function ProfileContent(): ReactElement {
                   maxLength={60}
                   onChange={(event) => setName(event.target.value)}
                 />
-                <label htmlFor="profile-level">Level or grade</label>
+                <label htmlFor="profile-level">Grade</label>
                 <select
                   id="profile-level"
                   value={level}
@@ -342,6 +345,28 @@ function ProfileContent(): ReactElement {
             </div>
           </section>
 
+          <section className={styles.section} aria-labelledby="grade-progress-title">
+            <h2 id="grade-progress-title">{profile.level} progress</h2>
+            <p>Progress is rolled up from completed learning nodes in each subject.</p>
+            <div className={styles.subjectProgress}>
+              {currentGradeSubjects.map((subject) => {
+                const rollup = getRollup(nodesForSubject(currentGradeId, subject.id), progress);
+                return <article className={styles.subjectCard} key={subject.id}>
+                  <h3><span aria-hidden="true">{subject.icon}</span> {subject.name}</h3>
+                  <p>{rollup.percent}% complete · {rollup.completed} of {rollup.total} nodes</p>
+                  <Link to={`/${currentGradeId}/${subject.id}`}>Open {subject.name} course map</Link>
+                </article>;
+              })}
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="bookmarks-title">
+            <h2 id="bookmarks-title">Bookmarks</h2>
+            {bookmarkedTopics.length === 0 ? <p>Bookmark a section to save it here.</p> : <ul className={styles.list}>
+              {bookmarkedTopics.map((topic) => <li key={topic.id}><span>{topic.pathLabel}</span><Link className="button button--secondary" to={topic.route}>Open section</Link></li>)}
+            </ul>}
+          </section>
+
           <section className={styles.section} aria-labelledby="badge-title">
             <h2 id="badge-title">Badges</h2>
             <p>Badges are earned through learning and practice, never by watching or engaging with videos.</p>
@@ -365,7 +390,7 @@ function ProfileContent(): ReactElement {
             <h2 id="subject-progress-title">Subject progress</h2>
             <div className={styles.subjectProgress}>
               {SUBJECTS.map((subject) => {
-                const metrics = getSubjectMetrics(subject.id, progress);
+                const metrics = getSubjectMetrics(subject.id, progress, currentGradeId);
                 const strongest = TOPICS.find((topic) => topic.id === metrics.strongestTopicId);
                 const weakest = TOPICS.find((topic) => topic.id === metrics.weakestTopicId);
                 return (

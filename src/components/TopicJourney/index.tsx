@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, type ReactElement} from 'react';
 import {useLearningTools} from '@site/src/context/LearningToolsContext';
 import {useProgress} from '@site/src/context/ProgressContext';
 import {useProfile} from '@site/src/context/ProfileContext';
-import {VIDEO_LIBRARY} from '@site/src/constants/videos';
+import {videosForNodes} from '@site/src/data/videoRegistry';
 import styles from './styles.module.css';
 
 type TopicJourneyProps = {
@@ -37,9 +37,9 @@ export default function TopicJourney({
   const [activeStep, setActiveStep] = useState<JourneyStep>('read');
   const observedSections = useRef(new Set<string>());
   const topicProgress = progress.topics[topicId];
-  const topicVideoIds = Object.values(VIDEO_LIBRARY)
-    .filter((video) => video.topicId === topicId)
-    .map((video) => video.id);
+  const topicVideoIds = videosForNodes([topicId])
+    .filter((video) => video.madeForKids === 'false' && /^[A-Za-z0-9_-]{11}$/.test(video.videoId))
+    .map((video) => video.videoId);
   const videoStatus = topicVideoIds.some(
     (videoId) => profile.videoWatchStates[videoId] === 'finished',
   )

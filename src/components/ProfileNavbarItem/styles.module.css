@@ -15,3 +15,7 @@
   outline: 3px solid var(--ifm-color-primary);
   outline-offset: 3px;
 }
+
+@media (max-width: 767px) {
+  .profileLink {display: none;}
+}

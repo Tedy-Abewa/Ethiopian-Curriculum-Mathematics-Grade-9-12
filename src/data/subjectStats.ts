@@ -16,8 +16,9 @@ export type SubjectMetrics = {
 export function getSubjectMetrics(
   subjectId: string,
   progress: ProgressData,
+  gradeId?: string,
 ): SubjectMetrics {
-  const topics = TOPICS.filter((topic) => topic.subject === subjectId);
+  const topics = TOPICS.filter((topic) => topic.subject === subjectId && (!gradeId || topic.grade === gradeId));
   const topicProgress = topics
     .map((topic) => ({
       topic,

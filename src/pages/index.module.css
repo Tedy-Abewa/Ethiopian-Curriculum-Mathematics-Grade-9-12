@@ -90,6 +90,9 @@
   margin: 2rem 0;
 }
 
+.gradeControl {display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:.75rem 0}
+.searchPath {margin:.1rem .35rem 1rem;font-size:.82rem;color:var(--ifm-color-emphasis-700)}
+
 .sectionHeading {
   display: flex;
   flex-wrap: wrap;
@@ -118,7 +121,7 @@
 .subjectFilters button[aria-pressed='true'] {
   border-color: var(--ifm-color-primary);
   background: var(--ifm-color-primary);
-  color: var(--ifm-color-primary-contrast-foreground);
+  color: #fff;
 }
 
 .searchLabel {

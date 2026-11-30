@@ -45,6 +45,8 @@ export type ProgressData = {
   rewardedCorrectAnswerIds: string[];
   activityByDate?: Record<string, number>;
   studySecondsByDate?: Record<string, number>;
+  masteredChapterIds?: string[];
+  bookmarkedNodeIds?: string[];
 };
 
 export type ProgressActionResult =
@@ -80,6 +82,8 @@ type ProgressContextValue = {
     answers: QuizAnswerResult[],
     score: number,
   ) => void;
+  recordChapterReview: (chapterId: string, score: number) => {ok: true; mastered: boolean} | {ok: false; message: string};
+  toggleBookmark: (nodeId: string) => ProgressActionResult;
   recordStudyTime: (topicId: string, seconds: number) => void;
   addWeakSpot: (spot: WeakSpot) => SaveWeakSpotResult;
   replaceProgress: (candidate: unknown) => ProgressActionResult;
@@ -104,6 +108,8 @@ export function createEmptyProgress(): ProgressData {
     rewardedCorrectAnswerIds: [],
     activityByDate: {},
     studySecondsByDate: {},
+    masteredChapterIds: [],
+    bookmarkedNodeIds: [],
   };
 }
 
@@ -178,7 +184,11 @@ export function isProgressData(value: unknown): value is ProgressData {
       (isRecord(value.studySecondsByDate) &&
         Object.values(value.studySecondsByDate).every(
           (seconds) => Number.isFinite(seconds) && Number(seconds) >= 0,
-        )))
+        ))) &&
+    (value.masteredChapterIds === undefined ||
+      (Array.isArray(value.masteredChapterIds) && value.masteredChapterIds.every((id) => typeof id === 'string'))) &&
+    (value.bookmarkedNodeIds === undefined ||
+      (Array.isArray(value.bookmarkedNodeIds) && value.bookmarkedNodeIds.every((id) => typeof id === 'string')))
   );
 }
 
@@ -190,6 +200,8 @@ export function normalizeProgressData(candidate: unknown): ProgressData | null {
     ...candidate,
     activityByDate: candidate.activityByDate ?? {},
     studySecondsByDate: candidate.studySecondsByDate ?? {},
+    masteredChapterIds: candidate.masteredChapterIds ?? [],
+    bookmarkedNodeIds: candidate.bookmarkedNodeIds ?? [],
   };
 }
 
@@ -531,6 +543,27 @@ export function ProgressProvider({
     [persist],
   );
 
+  const recordChapterReview = useCallback(
+    (chapterId: string, score: number) => {
+      if (score < 80) return {ok: true as const, mastered: false};
+      const current = progressRef.current;
+      const masteredChapterIds = current.masteredChapterIds ?? [];
+      if (masteredChapterIds.includes(chapterId)) return {ok: true as const, mastered: true};
+      const result = persist({...current, masteredChapterIds: [...masteredChapterIds, chapterId]});
+      return result.ok === false ? result : {ok: true as const, mastered: true};
+    },
+    [persist],
+  );
+
+  const toggleBookmark = useCallback((nodeId: string): ProgressActionResult => {
+    const current = progressRef.current;
+    const bookmarks = current.bookmarkedNodeIds ?? [];
+    const bookmarkedNodeIds = bookmarks.includes(nodeId)
+      ? bookmarks.filter((id) => id !== nodeId)
+      : [...bookmarks, nodeId];
+    return persist({...current, bookmarkedNodeIds});
+  }, [persist]);
+
   const replaceProgress = useCallback(
     (candidate: unknown): ProgressActionResult => {
       const normalized = normalizeProgressData(candidate);
@@ -559,6 +592,8 @@ export function ProgressProvider({
       recordJourneyMilestone,
       recordExerciseResult,
       recordQuizResult,
+      recordChapterReview,
+      toggleBookmark,
       recordStudyTime,
       addWeakSpot,
       replaceProgress,
@@ -572,6 +607,8 @@ export function ProgressProvider({
       recordJourneyMilestone,
       recordExerciseResult,
       recordQuizResult,
+      recordChapterReview,
+      toggleBookmark,
       recordStudyTime,
       addWeakSpot,
       replaceProgress,
