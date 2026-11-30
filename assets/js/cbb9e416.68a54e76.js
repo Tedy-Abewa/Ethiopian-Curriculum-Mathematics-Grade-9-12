@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkmy_website=self.webpackChunkmy_website||[]).push([["930"],{9339(e){e.exports=JSON.parse('{"subjectId":"mathematics"}')}}]);

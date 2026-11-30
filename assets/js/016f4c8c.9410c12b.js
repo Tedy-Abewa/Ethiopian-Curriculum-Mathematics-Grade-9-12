@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmy_website=self.webpackChunkmy_website||[]).push([["7227"],{2961(e){e.exports=JSON.parse('{"to":"/grade-9/mathematics/1-1-linear-equations"}')}}]);

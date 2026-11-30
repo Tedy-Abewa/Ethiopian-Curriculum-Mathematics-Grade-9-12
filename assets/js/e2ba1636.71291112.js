@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmy_website=self.webpackChunkmy_website||[]).push([["2144"],{4447(e){e.exports=JSON.parse('{"gradeId":"grade-12","subjectId":"chemistry"}')}}]);

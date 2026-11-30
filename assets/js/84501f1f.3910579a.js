@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmy_website=self.webpackChunkmy_website||[]).push([["7273"],{5477(e){e.exports=JSON.parse('{"to":"/grade-9/physics/1-1-speed"}')}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmy_website=self.webpackChunkmy_website||[]).push([["4294"],{4385(e){e.exports=JSON.parse('{"to":"/grade-9/mathematics/2-1-equivalent-fractions"}')}}]);
